@@ -1572,7 +1572,7 @@
             inList = false;
             var quoteLines = [];
             while (i < lines.length && /^>\s*(.*)/.test(lines[i])) {
-              quoteLines.push(lines[i].replace(/^>\s?/, ''));
+              quoteLines.push(lines[i].replace(/^>\s*/, ''));
               i++;
             }
             var quoteBody = quoteLines.join('\n');
