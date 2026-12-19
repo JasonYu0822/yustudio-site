@@ -1,0 +1,5 @@
+﻿_tools/
+MIGRATION.md
+netlify.toml
+_headers
+*.log

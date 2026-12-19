@@ -1,0 +1,180 @@
+{
+  "source": "https://yustudio.site/",
+  "mirroredAt": "2026-12-19T10:26:12.968Z",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2867,
+      "sha256": "3362d141160585d2"
+    },
+    {
+      "path": "assets/docs/markdown/DeepCrack.md",
+      "bytes": 916,
+      "sha256": "6afe30b7052e74e6"
+    },
+    {
+      "path": "assets/docs/markdown/TalkLan.md",
+      "bytes": 1547,
+      "sha256": "f3e5b137c7ea0a3f"
+    },
+    {
+      "path": "assets/docs/markdown/WasteVision&FlameVision.md",
+      "bytes": 787,
+      "sha256": "38c3895914aa4a1f"
+    },
+    {
+      "path": "assets/docs/markdown/ZeroCarbonPlayer.md",
+      "bytes": 3401,
+      "sha256": "e74072fd376a6216"
+    },
+    {
+      "path": "assets/fonts/YouSheBiaoTiHei-2.ttf",
+      "bytes": 1414784,
+      "sha256": "dab883d69fb71323"
+    },
+    {
+      "path": "assets/fonts/acorn.woff",
+      "bytes": 40168,
+      "sha256": "ca7808b713f5f973"
+    },
+    {
+      "path": "assets/fonts/gt.woff",
+      "bytes": 68848,
+      "sha256": "8ef96218b7a961d4"
+    },
+    {
+      "path": "assets/icons/card_docs_icon_01.svg",
+      "bytes": 3309,
+      "sha256": "d151a873c990fbac"
+    },
+    {
+      "path": "assets/icons/card_docs_icon_02.svg",
+      "bytes": 2739,
+      "sha256": "6f4b54891a23828b"
+    },
+    {
+      "path": "assets/icons/card_docs_icon_03.svg",
+      "bytes": 2247,
+      "sha256": "816ebc30f78bfb60"
+    },
+    {
+      "path": "assets/icons/card_figma_icon_01.svg",
+      "bytes": 1032,
+      "sha256": "851c27f227404d9c"
+    },
+    {
+      "path": "assets/icons/card_figma_icon_02.svg",
+      "bytes": 2708,
+      "sha256": "94ffa9b5c63fe178"
+    },
+    {
+      "path": "assets/icons/card_mobile_icon_01.svg",
+      "bytes": 3026,
+      "sha256": "3116dfb8795bcf05"
+    },
+    {
+      "path": "assets/img/6a11a705f4151.png",
+      "bytes": 83213,
+      "sha256": "9d2242e1a84e6081"
+    },
+    {
+      "path": "assets/img/6a11a706d97b0.png",
+      "bytes": 104635,
+      "sha256": "017fdc17c88932f9"
+    },
+    {
+      "path": "assets/img/6a11a70752c65.png",
+      "bytes": 141118,
+      "sha256": "b77243f923ff7af5"
+    },
+    {
+      "path": "assets/img/6a11a7082014d.png",
+      "bytes": 303435,
+      "sha256": "a49eb3012a240c75"
+    },
+    {
+      "path": "assets/img/6a11a70a93eac.png",
+      "bytes": 742300,
+      "sha256": "fccac0b478ab3483"
+    },
+    {
+      "path": "assets/img/6a11a768eb976.png",
+      "bytes": 51097,
+      "sha256": "c141ca137e149ef4"
+    },
+    {
+      "path": "assets/img/6a11a7692a740.png",
+      "bytes": 83047,
+      "sha256": "44145fce558409ec"
+    },
+    {
+      "path": "assets/img/6a11a769820b7.png",
+      "bytes": 292543,
+      "sha256": "2b92df88b8fc76e6"
+    },
+    {
+      "path": "assets/img/6a11a76a11d96.png",
+      "bytes": 1813591,
+      "sha256": "6591b12715823f29"
+    },
+    {
+      "path": "assets/img/6a11a7d9e42c6.png",
+      "bytes": 385679,
+      "sha256": "78689ec0e4cc78e6"
+    },
+    {
+      "path": "assets/img/6a11a7da1592f.png",
+      "bytes": 429017,
+      "sha256": "fdb37e6ef5f3612e"
+    },
+    {
+      "path": "assets/img/6a11a89dd6d5b.png",
+      "bytes": 117637,
+      "sha256": "248376b944f54bf4"
+    },
+    {
+      "path": "assets/img/6a11a8a2e74f9.png",
+      "bytes": 83179,
+      "sha256": "b43d37862f85dd49"
+    },
+    {
+      "path": "assets/img/6a11a8ae5cbed.png",
+      "bytes": 128242,
+      "sha256": "9b2159c22baeca2f"
+    },
+    {
+      "path": "assets/img/6a11a8b0a8850.png",
+      "bytes": 135564,
+      "sha256": "7cc3e9cd44002fe4"
+    },
+    {
+      "path": "assets/img/6a11a8d32af50.png",
+      "bytes": 87460,
+      "sha256": "9580b5bcb273ee5a"
+    },
+    {
+      "path": "assets/img/6a11a8d35172d.png",
+      "bytes": 135145,
+      "sha256": "62cb44b041da2bbe"
+    },
+    {
+      "path": "assets/img/6a11a8d3572c4.png",
+      "bytes": 152802,
+      "sha256": "588bfa5613d19b11"
+    },
+    {
+      "path": "index.html",
+      "bytes": 60113,
+      "sha256": "aa365891480c4883"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 3585,
+      "sha256": "889f02faf5fcc838"
+    }
+  ],
+  "counts": {
+    "total": 34,
+    "bytes": 6881781
+  }
+}

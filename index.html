@@ -1,0 +1,1779 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>涓汉浣滃搧闆?/title>
+  <link rel="preload" href="assets/fonts/acorn.woff" as="font" crossorigin />
+  <link rel="preload" href="assets/fonts/gt.woff" as="font" crossorigin />
+  <link rel="preload" href="assets/fonts/YouSheBiaoTiHei-2.ttf" as="font" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Acorn';
+      src: url('assets/fonts/acorn.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GT';
+      src: url('assets/fonts/gt.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GT';
+      src: url('assets/fonts/gt.woff') format('woff');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GT';
+      src: url('assets/fonts/gt.woff') format('woff');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'YouShe';
+      src: url('assets/fonts/YouSheBiaoTiHei-2.ttf') format('truetype');
+      unicode-range: U+4E00-9FFF, U+3400-4DBF, U+2F00-2FDF;
+      font-weight: 700;
+      font-display: swap;
+    }
+  </style>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #EDE7DE;
+      --text-primary: #025A4E;
+      --text-secondary: #4C6763;
+      --text-body: #364442;
+      --white: #FFFFFF;
+      --black: #1C1C1C;
+      --font-display: 'YouShe', 'Acorn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      --font-body: 'GT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      --mask-end: #EDE7DE;
+      --aura-opacity: 0.25;
+
+    }
+    :root.dark {
+      --bg: #243D35;
+      --text-primary: #8FDCC2;
+      --text-secondary: #A3D4C0;
+      --text-body: #B5D8C8;
+      --white: #FFFFFF;
+      --black: #1C1C1C;
+      --mask-end: #243D35;
+      --aura-opacity: 0.25;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    /* ===== 鍏ュ満鍔ㄧ敾 ===== */
+    @keyframes fade-in {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes slide-in {
+      0%   { opacity: 0; transform: translate3d(0, -15px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes scale-in {
+      0%   { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .anim-fade {
+      animation: fade-in 0.5s ease both;
+    }
+    .anim-slide {
+      animation: slide-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+    #load-holder {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 9999;
+      background: var(--bg);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #load-holder.hidden {
+      opacity: 0;
+    }
+    body {
+      background-color: var(--bg);
+      font-family: var(--font-body);
+      color: var(--text-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.6s ease, color 0.6s ease;
+    }
+    img { display: block; max-width: none; }
+
+    /* ===== 渐变背景 (暖金 鈫?青绿) ===== */
+    @keyframes aura-fade-in {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    #aura-hero {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1;
+      overflow: hidden;
+      animation: aura-fade-in 0.25s linear 1 forwards;
+      pointer-events: none;
+    }
+
+    .canvas-holder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .canvas-holder canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      opacity: var(--aura-opacity);
+      transition: opacity 1s ease;
+    }
+
+    /* 娓愬彉閬僵 */
+    .gradient-mask {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        color-mix(in srgb, var(--mask-end) 0%, transparent) 0%,
+        color-mix(in srgb, var(--mask-end) 1%, transparent) 9.7%,
+        color-mix(in srgb, var(--mask-end) 4.7%, transparent) 18.1%,
+        color-mix(in srgb, var(--mask-end) 10.6%, transparent) 25.5%,
+        color-mix(in srgb, var(--mask-end) 17.6%, transparent) 31.9%,
+        color-mix(in srgb, var(--mask-end) 26%, transparent) 37.7%,
+        color-mix(in srgb, var(--mask-end) 35.3%, transparent) 43%,
+        color-mix(in srgb, var(--mask-end) 45%, transparent) 47.9%,
+        color-mix(in srgb, var(--mask-end) 55%, transparent) 52.8%,
+        color-mix(in srgb, var(--mask-end) 64.7%, transparent) 57.7%,
+        color-mix(in srgb, var(--mask-end) 74%, transparent) 63%,
+        color-mix(in srgb, var(--mask-end) 82.4%, transparent) 68.7%,
+        color-mix(in srgb, var(--mask-end) 89.4%, transparent) 75%,
+        color-mix(in srgb, var(--mask-end) 95.3%, transparent) 82.2%,
+        color-mix(in srgb, var(--mask-end) 99%, transparent) 90.5%,
+        var(--mask-end) 100%
+      );
+    }
+
+    /* ===== 瀵艰埅鏍?===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 16px;
+    }
+    nav ul.blur {
+      background: hsla(158, 18%, 90%, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.06);
+    }
+    :root.dark nav ul.blur {
+      background: hsla(158, 23%, 18%, 0.7);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+    nav {
+      position: relative;
+      max-width: 1600px;
+      height: 59px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: center;
+      background: transparent;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      margin: 0;
+      position: relative;
+      border-radius: 28px;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    .tab {
+      position: absolute;
+      top: 10px;
+      height: 39px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.5);
+      transition: left 0.3s ease, width 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tab.visible {
+      opacity: 1;
+    }
+    :root.dark .tab {
+      background: rgba(0, 0, 0, 0.15);
+    }
+    nav ul li {
+      display: flex;
+    }
+    nav ul li a {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 20px;
+      border-radius: 24px;
+      background: transparent;
+      transition: color 0.6s ease;
+      position: relative;
+      z-index: 2;
+    }
+    nav ul li:first-child a {
+      padding: 6px 15px 6px 20px;
+    }
+    .slash {
+      display: none;
+    }
+    nav ul li:first-child a .slash {
+      display: inline;
+    }
+
+    /* ===== 涓昏觉区 ===== */
+    .hero {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 192px 0 0;
+      text-align: center;
+      overflow: visible;
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 29px;
+      font-family: var(--font-display);
+      font-size: clamp(52px, 5.5vw, 106px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -4px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.6s ease;
+    }
+
+    /* 瑁呴グ星星 */
+    .star {
+      position: absolute;
+      pointer-events: none;
+      animation: scale-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+      animation-delay: 1.5s;
+    }
+    .star-1 { left: 421px; top: 400px; width: 68px; height: 68px; }
+    .star-2 { left: 1384px; top: 160px; width: 66px; height: 66px; }
+
+    /* ===== 鍐呭鍖?===== */
+    .content {
+      position: relative;
+      width: 1600px;
+      margin-left: 152px;
+      z-index: 10;
+    }
+
+    .subtitle-wrapper {
+      display: grid;
+      padding: 0 16px;
+      margin-bottom: 48px;
+    }
+    .subtitle-wrapper p {
+      font-family: var(--font-body);
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      text-align: center;
+      margin: 0;
+      max-width: 600px;
+      justify-self: center;
+      transition: color 0.6s ease;
+    }
+
+    /* ===== 鍗＄墖 ===== */
+    .cards-section { margin-top: 95px; }
+
+    .card {
+      display: block;
+      position: relative;
+      border-radius: 64px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      height: 550px;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+    }
+    .card.card-hidden { opacity: 0; }
+    .card-narrow { width: calc(35% - 32px); flex-shrink: 0; }
+    .card-wide   { width: calc(65% - 32px); flex-shrink: 0; }
+
+    .card-purple  { background-color: #D094E5; }
+    .card-teal    { background-color: #A3DCD4; }
+    .card-orange  { background-color: #E8B89C; }
+    .card-blue    { background-color: #BDDFF9; }
+    .card-white   { background-color: var(--white); }
+    .card-dark    { background-color: var(--black); }
+
+    .card-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 64px;
+      overflow: hidden;
+      padding: 42px 64px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      align-items: normal;
+      text-align: right;
+      position: relative;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+    .card-info .tag {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      color: #364442;
+      line-height: 1.5;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.6s ease;
+    }
+    .card-info h2 {
+      font-family: var(--font-display);
+      font-size: 45px;
+      font-weight: 700;
+      color: #364442;
+      letter-spacing: normal;
+      line-height: 1.3;
+      margin: 0;
+      transition: color 0.6s ease;
+    }
+    .card-dark .card-info h2,
+    .card-dark .card-info .tag { color: var(--white); }
+
+    /* 鎮仠鏃跺唴閮ㄤ笅绉?*/
+    .card-inner {
+      position: relative;
+      margin-top: 42px;
+      flex: 1;
+      min-height: 0;
+      overflow: visible;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card:hover {
+      box-shadow: 0 24px 80px -12px rgba(0, 0, 0, 0.2);
+      transform: scale(1.02);
+    }
+    .card:hover .card-inner {
+      transform: translate3d(0, 1rem, 0);
+    }
+
+    /* 图片容器 鈥?缁濆瀹氫綅锛屾孩鍑哄崱鐗囪竟鐣?*/
+    .card-preview {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+    .card-preview .image-holder {
+      display: block;
+      position: static;
+      overflow: visible;
+    }
+    .card-preview figure {
+      position: relative;
+      overflow: visible;
+    }
+    .card-preview figure img {
+      display: block;
+      position: relative;
+      object-fit: fill;
+      border-radius: 24px;
+    }
+
+    .preview-ai {
+      width: 810px; height: 422px;
+      left: 0;
+    }
+    .preview-ai figure,
+    .preview-ai .image-holder {
+      width: 448px; height: 422px;
+    }
+    .preview-ai figure img {
+      width: 810px; height: 422px;
+    }
+    .preview-docs {
+      width: 1300px; height: 600px;
+      left: 0;
+    }
+    .preview-docs figure,
+    .preview-docs .image-holder {
+      width: 832px; height: 600px;
+    }
+    .preview-docs figure img {
+      width: 1300px; height: 600px;
+    }
+    .preview-labsafety {
+      width: 900px; height: 420px;
+      left: 0; top: 0;
+    }
+    .preview-labsafety figure,
+    .preview-labsafety .image-holder {
+      width: 600px; height: 380px;
+    }
+    .preview-labsafety figure img {
+      width: 900px; height: 420px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+    .preview-dual {
+      width: 1300px; height: 600px;
+      left: 0;
+    }
+    .preview-dual .image-holder {
+      width: 832px; height: 600px;
+      position: relative;
+    }
+    .preview-dual figure {
+      width: 100%;
+      height: 100%;
+    }
+    .preview-dual .stack-img {
+      position: absolute;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .preview-dual .img-back {
+      width: 78%;
+      top: 20px;
+      left: 10px;
+      transform: rotate(-4deg);
+      z-index: 1;
+    }
+    .preview-dual .img-front {
+      width: 78%;
+      top: 70px;
+      left: 170px;
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+    .card:hover .preview-dual .img-back {
+      transform: rotate(-6deg);
+    }
+    .card:hover .preview-dual .img-front {
+      transform: rotate(7deg);
+    }
+
+    .preview-deepcrack {
+      width: 800px; height: 460px;
+      left: 0;
+    }
+    .preview-deepcrack figure,
+    .preview-deepcrack .image-holder {
+      width: 540px; height: 380px;
+    }
+    .preview-deepcrack figure img {
+      width: 800px; height: 460px;
+    }
+    .preview-droplette {
+      width: 322px; height: 642px;
+      left: 0; right: 0;
+      margin: 0 auto;
+    }
+    .preview-droplette figure,
+    .preview-droplette .image-holder {
+      width: 420px; height: 580px;
+    }
+    .preview-droplette figure img {
+      width: 322px; height: 642px;
+      object-fit: contain;
+    }
+
+    /* 瑁呴グ SVG 鈥?鍦?card-wrap 澶栭儴锛屽彲婧㈠嚭鍗＄墖杈圭晫 */
+    .card-flourish {
+      position: absolute;
+      top: 0; left: 0;
+      width: 576px;
+      height: 550px;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .card-wide .card-flourish {
+      width: 960px;
+    }
+    .flourish-icon {
+      position: absolute;
+      width: 180px; height: 180px;
+      display: block;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card:hover .flourish-icon {
+      opacity: 1;
+      transform: translateZ(0);
+    }
+
+
+    /* ===== 琛屽竷灞€ ===== */
+    #work { scroll-margin-top: 120px; }
+    .row { display: flex; gap: 64px; }
+    .row + .row { margin-top: 96px; }
+
+    /* ===== 杩涜涓爣棰?===== */
+    .in-progress {
+      text-align: center;
+      padding: 180px 152px 0;
+    }
+    .in-progress h2 {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 5.5vw, 106px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -4px;
+      color: var(--text-primary);
+      transition: color 0.6s ease;
+    }
+
+    /* ===== 鏈畬鎴愪綔鍝?===== */
+    .wip-section { margin-top: 95px; padding-bottom: 180px; }
+
+    /* ===== 底部 ===== */
+    footer {
+      width: 1600px;
+    0 margin: 0 auto;
+      padding: 144px 0 54px;
+      display: grid;
+      grid-template-columns: repeat(25, 64px);
+      position: relative;
+      z-index: 20;
+    }
+    footer .fun {
+      grid-column: 5 / 12;
+    }
+    footer .fun .legal {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      transition: color 0.6s ease;
+    }
+    footer .fun .legal a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    footer .list {
+      list-style: none;
+    }
+    footer .list li {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      transition: color 0.6s ease;
+    }
+    footer .list li.h6 {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 21.66px;
+      transition: color 0.6s ease;
+    }
+    footer .list li a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: block;
+      padding: 10px 0;
+      transition: color 0.6s ease, opacity 0.2s;
+    }
+    footer .list li a:hover {
+      opacity: 0.65;
+    }
+    footer .elsewheres {
+      grid-column: 17 / 20;
+    }
+    footer .qr-item {
+      position: relative;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    footer .qr-item:last-child {
+      margin-bottom: 0;
+    }
+    footer .qr-text {
+      display: inline;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    footer .qr-text:hover,
+    footer .qr-item:focus-within .qr-text {
+      opacity: 0.65;
+    }
+    footer .qr-popup {
+      position: absolute;
+      right: calc(100% + 8px);
+      bottom: 0;
+      z-index: 100;
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      visibility: hidden;
+      opacity: 0;
+      scale: 0.92;
+      transform-origin: right bottom;
+      transition: opacity 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.25s, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    footer .qr-item:hover .qr-popup,
+    footer .qr-item:focus-within .qr-popup {
+      visibility: visible;
+      opacity: 1;
+      scale: 1;
+    }
+    footer .qr-item:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    footer .qr-popup img {
+      display: block;
+      width: 220px;
+      height: auto;
+      border-radius: 4px;
+    }
+    footer .contacts {
+      grid-column: 20 / 23;
+    }
+
+    /* ===== 鏄煎鎸囩ず鍣?===== */
+    .circadian {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 30px 128px;
+      margin: 24px auto 0;
+      position: relative;
+      z-index: 45;
+      width: 100%;
+      max-width: 1210px;
+    }
+    .circadian .hours {
+      display: flex;
+      width: 100%;
+      gap: 0;
+    }
+    .circadian .hour {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      cursor: pointer;
+    }
+    .circadian .line-holder {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 60px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    /* 鍩哄噯绾?*/
+    .circadian .line {
+      width: 2px;
+      height: 40px;
+      border-radius: 20px;
+      background: var(--text-primary);
+      transform: translate3d(0px, 20px, 0px);
+      opacity: 1;
+      transition: transform 0.5s cubic-bezier(0, 0.49, 0, 1.49), opacity 0.3s linear;
+    }
+    /* 澶滈棿鏃舵 鈥?娣″寲涓嬫矇 */
+    .circadian .line.fill {
+      opacity: 0.2;
+      transform: translate3d(0px, 27px, 0px);
+    }
+    /* 当前时刻 鈥?上提 */
+    .circadian .hour.active .line {
+      transform: translate3d(0px, -5px, 0px) !important;
+      opacity: 1 !important;
+    }
+    /* 浠绘剰鏃跺埢鎮仠锛堝綋鍓嶆椂鍒婚櫎澶栵級 */
+    .circadian .hour:hover .line:not(.active),
+    .circadian .hour.hover .line:not(.active) {
+      transform: translate3d(0px, 3px, 0px) !important;
+      opacity: 0.5 !important;
+    }
+    .circadian .hour.hover-adj .line:not(.active) {
+      transform: translate3d(0px, 12px, 0px) !important;
+      opacity: 0.35 !important;
+    }
+    .circadian .bubble {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transform: translate(-50%, -30px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 1px var(--text-primary);
+      opacity: 0;
+      color: var(--bg);
+      transition: opacity 0.3s, background 0.6s ease, color 0.6s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .circadian .hour.active .bubble {
+      opacity: 1;
+      transform: translate(-50%, -30px);
+    }
+    .circadian .bubble svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @keyframes bubble-slide-up {
+      0%   { transform: translate(-50%, -10px); opacity: 0; }
+      100% { transform: translate(-50%, -30px); opacity: 1; }
+    }
+    @keyframes bubble-slide-up-md {
+      0%   { transform: translate(-50%, -4px); opacity: 0; }
+      100% { transform: translate(-50%, -24px); opacity: 1; }
+    }
+    @keyframes bubble-slide-up-sm {
+      0%   { transform: translate(-50%, -2px); opacity: 0; }
+      100% { transform: translate(-50%, -22px); opacity: 1; }
+    }
+    @keyframes bubble-slide-up-xs {
+      0%   { transform: translate(-50%, 2px); opacity: 0; }
+      100% { transform: translate(-50%, -18px); opacity: 1; }
+    }
+    .circadian .hour.active .bubble {
+      animation: bubble-slide-up 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* ===== 项目弹窗 ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9997;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    :root.dark .modal-backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-panel {
+      position: fixed;
+      z-index: 9998;
+      background: var(--bg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    body.modal-open { overflow: hidden; }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      z-index: 9999;
+      background: none;
+      border: none;
+      font-size: 32px;
+      line-height: 1;
+      color: var(--text-primary);
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    .modal-close:hover { opacity: 1; }
+
+    .modal-content {
+      overflow-y: auto;
+      padding: 48px;
+      height: 100%;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-content.visible { opacity: 1; }
+
+    .modal-content h1, .modal-content h2, .modal-content h3,
+    .modal-content h4, .modal-content h5, .modal-content h6 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin: 1.2em 0 0.5em;
+    }
+    .modal-content h1 { font-size: clamp(32px, 4vw, 48px); margin-top: 0; }
+    .modal-content h2 { font-size: clamp(24px, 3vw, 36px); }
+    .modal-content h3 { font-size: clamp(20px, 2.5vw, 28px); }
+    .modal-content h4 { font-size: clamp(18px, 2vw, 24px); }
+    .modal-content h5 { font-size: clamp(16px, 1.8vw, 20px); }
+    .modal-content h6 { font-size: clamp(15px, 1.6vw, 18px); }
+
+    .modal-content p {
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--text-body);
+      margin: 0 0 1em;
+    }
+
+    .modal-content img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin: 24px auto;
+    }
+
+    .modal-content ul {
+      list-style: disc;
+      padding-left: 24px;
+      margin: 0 0 1em;
+    }
+    .modal-content ul li {
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--text-body);
+      margin-bottom: 0.3em;
+    }
+
+    .modal-content hr {
+      border: none;
+      height: 1px;
+      background: var(--text-secondary);
+      opacity: 0.2;
+      margin: 32px 0;
+    }
+
+    .modal-content blockquote {
+      border-left: 4px solid var(--text-primary);
+      margin: 1em 0;
+      padding: 8px 20px;
+      opacity: 0.85;
+    }
+    .modal-content blockquote p { margin: 0; }
+
+    .modal-content .md-callout {
+      border-left: 4px solid;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+      padding: 16px 20px;
+      background: rgba(0, 0, 0, 0.03);
+    }
+    :root.dark .modal-content .md-callout {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .md-callout-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .md-callout-icon { font-size: 18px; line-height: 1; }
+    .md-callout-body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    .md-callout-note    { border-color: #539BF5; }
+    .md-callout-note .md-callout-header { color: #539BF5; }
+    .md-callout-tip     { border-color: #57AB5A; }
+    .md-callout-tip .md-callout-header { color: #57AB5A; }
+    .md-callout-important { border-color: #986EE2; }
+    .md-callout-important .md-callout-header { color: #986EE2; }
+    .md-callout-warning { border-color: #DF8C4A; }
+    .md-callout-warning .md-callout-header { color: #DF8C4A; }
+    .md-callout-caution { border-color: #E5534B; }
+    .md-callout-caution .md-callout-header { color: #E5534B; }
+
+    /* ===== 鍝嶅簲寮?===== */
+    @media (max-width: 1800px) {
+      nav { max-width: none; margin: 20px 80px 0; }
+      .content { width: auto; margin-left: 80px; margin-right: 80px; }
+      footer { width: auto; max-width: 1600px; margin: 0 auto; grid-template-columns: repeat(25, 1fr); }
+      .circadian { padding: 0 60px 100px; }
+      .in-progress { padding: 180px 80px 48px; }
+      .star-1 { left: 280px; }
+      .star-2 { left: auto; right: 120px; }
+    }
+    @media (max-width: 1400px) {
+      .row { gap: 40px; }
+      .card-narrow { width: calc(35% - 20px); flex-shrink: 0; }
+      .card-wide { width: calc(65% - 20px); flex-shrink: 0; }
+      .preview-droplette { left: auto; right: 0; margin: 0; }
+    }
+    @media (max-width: 1150px) {
+      .circadian { padding: 0 20px 80px; }
+      .circadian .hour { min-width: 0; }
+      .circadian .line { height: 32px; transform: translate3d(0px, 14px, 0px); }
+      .circadian .line.fill { transform: translate3d(0px, 19px, 0px); }
+      .circadian .hour.active .line:not(.fill),
+      .circadian .hour.active .line.fill { transform: translate3d(0px, -4px, 0px) !important; }
+      .circadian .bubble { width: 40px; height: 40px; transform: translate(-50%, -24px); }
+      .circadian .hour.active .bubble { animation: bubble-slide-up-md 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+      footer {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 80px 40px 40px;
+        width: auto;
+        margin: 0 40px;
+      }
+      footer .fun,
+      footer .elsewheres,
+      footer .contacts {
+        grid-column: auto;
+      }
+      footer .list {
+        padding: 0;
+      }
+      footer .qr-item { width: fit-content; }
+      footer .qr-popup { right: auto; left: calc(100% + 8px); transform-origin: left bottom; }
+      footer .qr-popup img { width: 180px; }
+    }
+    @media (max-width: 768px) {
+      .row { flex-direction: column; }
+      .card-narrow, .card-wide { width: 100%; }
+      .card { height: 420px; }
+      .card-preview { position: relative !important; left: 0 !important; top: 0 !important; width: auto !important; height: auto !important; }
+      .card-preview figure { margin: 0; }
+      .card-preview figure img { height: auto !important; max-width: 100%; object-fit: contain; }
+      .preview-droplette { left: auto !important; right: 0 !important; margin: 0 !important; }
+      .card-flourish { width: 100% !important; height: auto !important; }
+      .preview-dual { min-height: 200px; }
+      .preview-dual .img-back { width: 48%; top: 5px; left: 3%; transform: rotate(-3deg); }
+      .preview-dual .img-front { width: 48%; top: 25px; left: 35%; transform: rotate(4deg); }
+      .card:hover .preview-dual .img-back { transform: rotate(-5deg); }
+      .card:hover .preview-dual .img-front { transform: rotate(6deg); }
+      .hero h1 { font-size: 36px; letter-spacing: -1px; }
+      .hero { padding: 120px 24px 0; min-height: auto; }
+      .content { margin-left: 24px; margin-right: 24px; }
+      nav { max-width: none; margin: 20px 0 0; }
+      nav ul { gap: 0; }
+      nav ul li a { font-size: 14px; padding: 6px 10px; }
+      nav ul li:first-child a { padding: 6px 10px 6px 14px; }
+      .in-progress { padding: 100px 24px 32px; }
+      .in-progress h2 { font-size: 56px; }
+      footer {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        padding: 60px 24px 32px;
+        width: auto;
+        margin: 0 24px;
+      }
+      footer .fun,
+      footer .elsewheres,
+      footer .contacts {
+        grid-column: auto;
+      }
+      footer .list {
+        padding: 0;
+      }
+      footer .qr-item { width: fit-content; }
+      footer .qr-popup { right: auto; left: calc(100% + 8px); transform-origin: left bottom; }
+      footer .qr-popup img { width: 150px; }
+      .card-wrap { padding: 28px 28px 0; }
+      .card-info h2 { font-size: 32px; }
+      .star { display: none; }
+      .circadian { padding: 0 16px 80px; }
+      .circadian .hour { min-width: 0; }
+      .circadian .line { height: 28px; transform: translate3d(0px, 12px, 0px); }
+      .circadian .line.fill { transform: translate3d(0px, 16px, 0px); }
+      .circadian .hour.active .line:not(.fill),
+      .circadian .hour.active .line.fill { transform: translate3d(0px, -3px, 0px) !important; }
+      .circadian .bubble { width: 36px; height: 36px; transform: translate(-50%, -22px); }
+      .circadian .hour.active .bubble { animation: bubble-slide-up-sm 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+      .circadian .bubble svg { width: 18px; height: 18px; }
+    }
+    @media (max-width: 480px) {
+      .circadian .hour { min-width: 0; }
+      .circadian .line { height: 24px; width: 1.5px; transform: translate3d(0px, 10px, 0px); }
+      .circadian .line.fill { transform: translate3d(0px, 13px, 0px); }
+      .circadian .hour.active .line:not(.fill),
+      .circadian .hour.active .line.fill { transform: translate3d(0px, -2px, 0px) !important; }
+      .circadian .bubble { width: 28px; height: 28px; transform: translate(-50%, -18px); }
+      .circadian .bubble svg { width: 14px; height: 14px; }
+      .circadian .hour.active .bubble { animation: bubble-slide-up-xs 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+      footer .qr-item { width: fit-content; }
+      footer .qr-popup { right: auto; left: calc(100% + 8px); transform-origin: left bottom; }
+      footer .qr-popup img { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="load-holder"></div>
+
+  <!-- ==================== 瀵艰埅鏍?==================== -->
+  <header id="site-header">
+    <nav>
+      <ul>
+        <div class="tab" id="nav-tab"></div>
+        <li><a href="#work">作品 <span class="slash">/</span></a></li>
+        <li><a href="#notes">杩涜涓?/a></li>
+        <li><a href="#contact">鑱旂郴鎴?/a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== 渐变背景 ==================== -->
+  <div id="aura-hero">
+    <div class="gradient-mask"></div>
+    <div class="canvas-holder">
+      <canvas id="canvas" width="32" height="32"></canvas>
+    </div>
+  </div>
+
+  <!-- ==================== 涓昏觉区 ==================== -->
+  <section id="about" class="hero anim-slide" style="animation-delay: 0.25s">
+    <svg class="star star-1" viewBox="0 0 68 68" fill="none"><path d="m29.201 4.40976c1.4024-4.795399 8.1956-4.795399 9.598 0l4.8413 16.55444c.4787 1.6368 1.7587 2.9168 3.3955 3.3955l16.5544 4.8413c4.7954 1.4024 4.7954 8.1956 0 9.598l-16.5544 4.8413c-1.6368.4787-2.9168 1.7587-3.3955 3.3955l-4.8413 16.5544c-1.4024 4.7954-8.1956 4.7954-9.598 0l-4.8413-16.5544c-.4787-1.6368-1.7587-2.9168-3.3955-3.3955l-16.55444-4.8413c-4.795399-1.4024-4.795399-8.1956 0-9.598l16.55444-4.8413c1.6368-.4787 2.9168-1.7587 3.3955-3.3955z" fill="#fff"/></svg>
+    <svg class="star star-2" viewBox="0 0 66 66" fill="none"><path d="m28.1267 4.23225c1.1879-5.175299 8.5587-5.175287 9.7466.00001l3.7596 16.38014c.4287 1.8676 1.8871 3.326 3.7547 3.7547l16.3802 3.7596c5.1752 1.1879 5.1752 8.5587-.0001 9.7466l-16.3801 3.7596c-1.8676.4287-3.326 1.8871-3.7547 3.7547l-3.7596 16.3802c-1.1879 5.1752-8.5587 5.1752-9.7466-.0001l-3.7596-16.3801c-.4287-1.8676-1.8871-3.326-3.7547-3.7547l-16.38015-3.7596c-5.175299-1.1879-5.175287-8.5587.00001-9.7466l16.38014-3.7596c1.8676-.4287 3.326-1.8871 3.7547-3.7547z" fill="#fff"/></svg>
+    <h1>
+      <span>鍡紝鎴戞槸浣欏鏃?/span>
+      <span>杩欐槸鎴戠殑涓汉浣滃搧闆?/span>
+    </h1>
+  </section>
+
+  <!-- ==================== 鍓爣棰?==================== -->
+  <div class="content anim-slide" style="animation-delay: 0.75s">
+    <div class="subtitle-wrapper">
+      <p class="subtitle">閫犲寲澧冨紩浜虹暀姝ワ紝涓嶈钘╃娓¤交鑸熴€?br>鎴戞复鏈涘垱閫犲紩浜哄叆鑳溿€佽Е鎵嬪彲鍙婁笖浠ヤ汉涓烘湰鐨勪綋楠屻€?/p>
+    </div>
+  </div>
+
+  <!-- ==================== 浣滃搧鍗＄墖 ==================== -->
+  <div id="work" class="content cards-section anim-slide" style="animation-delay: 1.0s">
+
+    <!-- 绗竴琛?-->
+    <div class="row">
+      <div class="card card-narrow card-purple">
+        <div class="card-flourish">
+          <img class="flourish-icon" src="assets/icons/card_docs_icon_01.svg" alt="" style="top: -80px; left: 70px;" />
+        </div>
+        <div class="card-wrap">
+          <div class="card-info">
+            <span class="tag">面向校园场景的AI Agent助手</span>
+            <h2>智能小兰</h2>
+          </div>
+          <div class="card-inner">
+            <div class="card-preview preview-ai">
+
+              <div class="image-holder">
+
+                <figure>
+
+                   <img src="assets/img/6a11a768eb976.png" alt="AI" loading="lazy" /
+
+                </figure>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-wide card-teal">
+        <div class="card-flourish">
+          <img class="flourish-icon" src="assets/icons/card_docs_icon_02.svg" alt="" style="top: -70px; left: 70px;" />
+          <img class="flourish-icon" src="assets/icons/card_docs_icon_03.svg" alt="" style="top: -80px; left: 530px;" />
+        </div>
+        <div class="card-wrap">
+          <div class="card-info">
+            <span class="tag">探索绿色生活无限可能</span>
+            <h2>零碳玩家</h2>
+          </div>
+          <div class="card-inner">
+            <div class="card-preview preview-docs">
+
+              <div class="image-holder">
+
+                <figure>
+
+                   <img src="assets/img/6a11a70752c65.png" alt="Articles" loading="lazy" /
+
+                </figure>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 绗簩琛?-->
+    <div class="row">
+      <div class="card card-wide card-orange">
+        <div class="card-flourish">
+          <img class="flourish-icon" src="assets/icons/card_figma_icon_01.svg" alt="" style="top: 170px; left: -100px;" />
+          <img class="flourish-icon" src="assets/icons/card_figma_icon_02.svg" alt="" style="top: -100px; left: 480px;" />
+        </div>
+        <div class="card-wrap">
+          <div class="card-info">
+            <span class="tag">闆嗘垚娣卞害瑙嗚璇嗗埆涓庡畾浣嶅贰妫€鍔熻兘鐨勬櫤鑳借В鍐虫柟妗?/span>
+            <h2>WasteVision & FlameVision</h2>
+          </div>
+          <div class="card-inner">
+            <div class="card-preview preview-dual">
+
+              <div class="image-holder">
+
+                <figure class="stacked-figures">
+
+                   <img src="assets/img/6a11a76a11d96.png" alt="FlameVision" class="stack-img img-back" />
+
+                   <img src="assets/img/6a11a70a93eac.png" alt="WasteVision" class="stack-img img-front" />
+
+                </figure>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-narrow card-blue">
+        <div class="card-flourish">
+          <img class="flourish-icon" src="assets/icons/card_mobile_icon_01.svg" alt="" style="top: -70px; left: 100px;" />
+        </div>
+        <div class="card-wrap">
+          <div class="card-info">
+            <span class="tag">娣卞害瑙嗚瑁傜紳妫€娴?/span>
+            <h2>DeepCrack</h2>
+          </div>
+          <div class="card-inner">
+            <div class="card-preview preview-deepcrack">
+
+              <div class="image-holder">
+
+                <figure>
+
+                   <img src="assets/img/6a11a769820b7.png" alt="DeepCrack" loading="lazy" /
+
+                </figure>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== 杩涜涓爣棰?==================== -->
+  <section id="notes" class="in-progress anim-slide" style="animation-delay: 1.0s">
+    <h2>灏氭湭瀹屽伐鐨勪綔鍝?/h2>
+  </section>
+
+  <!-- ==================== WIP 鍓爣棰?==================== -->
+  <div class="content anim-slide" style="animation-delay: 1.0s">
+    <div class="subtitle-wrapper">
+      <p class="subtitle">涓斿皢鏈珶鐣欏ぉ鍦帮紝琛屾瓕涓嶈緧姝ｉ€㈤銆?br>杩欎簺浣滃搧杩樻湭瀹屾垚锛屼絾鑴氭鏈瓏锛屾璧翠笅涓€鍦哄北娴枫€?/p>
+    </div>
+  </div>
+
+  <!-- ==================== WIP 鍗＄墖 ==================== -->
+  <div id="play" class="content wip-section anim-slide" style="animation-delay: 1.0s">
+    <div class="row">
+      <div class="card card-wide card-white">
+        <div class="card-wrap">
+          <div class="card-info">
+            <span class="tag">基于OCR标签识别自动匹配的实验室安全助手</span>
+            <h2>LabSafety</h2>
+          </div>
+          <div class="card-inner">
+            <div class="card-preview preview-labsafety">
+
+              <div class="image-holder">
+
+                <figure>
+
+                   <img src="assets/img/6a11a7692a740.png" alt="LabSafety" loading="lazy" /
+
+                </figure>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-narrow card-dark">
+        <div class="card-wrap">
+          <div class="card-info">
+            <span class="tag">聋哑人＋声纹辅助工具</span>
+            <h2>回响</h2>
+          </div>
+          <div class="card-inner">
+            <div class="card-preview preview-droplette">
+
+              <div class="image-holder">
+
+                <figure>
+
+                   <img src="assets/img/6a11a705f4151.png" alt="Droplette" loading="lazy" /
+
+                </figure>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 底部 ==================== -->
+  <footer id="contact" class="anim-slide" style="animation-delay: 1.0s">
+    <div class="fun">
+      <div class="legal">
+        <span>© 2026 浣欏鏃?/span>
+        <span>—</span>
+        <span>Made with PASSION. 🌟</span>
+      </div>
+    </div>
+    <ul class="list elsewheres">
+      <li class="h6">社交平台</li>
+      <li class="qr-item" tabindex="0">
+        <span class="qr-text">QQ</span>
+        <span class="qr-popup">
+          <img src="assets/img/6a11a7082014d.png" alt="QQ二维码 />
+        </span>
+      </li>
+      <li class="qr-item" tabindex="0">
+        <span class="qr-text">微信</span>
+        <span class="qr-popup">
+          <img src="assets/img/6a11a706d97b0.png" alt="微信浜岀淮鐮? />
+        </span>
+      </li>
+    </ul>
+    <ul class="list contacts">
+      <li class="h6">联系方式</li>
+      <li><a href="mailto:helloyujiaxu@foxmail.com">Email</a></li>
+    </ul>
+  </footer>
+
+  <!-- ==================== 鏄煎鎸囩ず鍣?==================== -->
+  <div class="circadian">
+    <div class="hours" id="circadian-hours">
+      <!-- JS 鍔ㄦ€佺敓鎴?24 小时 -->
+    </div>
+  </div>
+
+  <!-- ==================== 项目弹窗 ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-panel" id="modal-panel">
+    <button class="modal-close" id="modal-close" aria-label="关闭">&times;</button>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+
+  <script>
+    (function() {
+      // === 画布渐变 ===
+      var canvas = document.getElementById('canvas');
+      if (canvas) {
+        var ctx = canvas.getContext('2d');
+        var t = 0;
+
+        function draw() {
+          var r, g, b;
+          for (var x = 0; x <= 30; x++) {
+            for (var y = 0; y <= 30; y++) {
+              r = Math.floor(150 + 64 * Math.cos((x*x - y*y) / 300 + t));
+              g = Math.floor(200 + 64 * Math.sin((x*x * Math.cos(t/4) + y*y * Math.sin(t/3)) / 300));
+              b = Math.floor(100 + 64 * Math.sin(5 * Math.sin(t/9) + ((x-100)*(x-100)+(y-100)*(y-100))/1100));
+              ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+              ctx.fillRect(x, y, 5, 5);
+            }
+          }
+          t += 0.025;
+          requestAnimationFrame(draw);
+        }
+
+        draw();
+      }
+
+      // === 瀵艰埅鏍忔粴鍔ㄦā绯?+ Tab 鎸囩ず鍣?===
+      var tab = document.getElementById('nav-tab');
+      var navUl = document.querySelector('nav ul');
+
+      function updateTab() {
+        var sectionIds = ['work', 'notes', 'contact'];
+        var activeLink = null;
+        var isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
+
+        // 鑱旂郴锛氳Е搴曟垨鑷韩杩涘叆瑙嗗彛鏃舵縺娲?
+        var contact = document.getElementById('contact');
+        if (contact && (isBottom || contact.getBoundingClientRect().top <= 400)) {
+          activeLink = document.querySelector('nav ul li a[href="#contact"]');
+        }
+
+        if (!activeLink) {
+          for (var i = sectionIds.length - 1; i >= 0; i--) {
+            if (sectionIds[i] === 'contact') continue;
+            var section = document.getElementById(sectionIds[i]);
+            if (section && section.getBoundingClientRect().top <= 200) {
+              activeLink = document.querySelector('nav ul li a[href="#' + sectionIds[i] + '"]');
+              break;
+            }
+          }
+        }
+
+        // 顶部：未进入任何区域时不选中任何按钮
+        if (activeLink && tab) {
+          var linkRect = activeLink.getBoundingClientRect();
+          var ulRect = navUl.getBoundingClientRect();
+          tab.style.left = (linkRect.left - ulRect.left) + 'px';
+          tab.style.width = linkRect.width + 'px';
+          tab.classList.add('visible');
+        } else if (tab) {
+          tab.classList.remove('visible');
+        }
+      }
+
+      function updateUlBlur() {
+        if (window.scrollY > 100) {
+          navUl.classList.add('blur');
+        } else {
+          navUl.classList.remove('blur');
+        }
+      }
+
+      window.addEventListener('scroll', function() { updateUlBlur(); updateTab(); });
+      updateUlBlur();
+      updateTab();
+      window.addEventListener('resize', updateTab);
+
+      // === 闅愯棌鍔犺浇閬僵 ===
+      setTimeout(function() {
+        var lh = document.getElementById('load-holder');
+        if (lh) lh.classList.add('hidden');
+        // 杩囨浮缁撴潫鍚庣Щ闄?DOM锛岄伩鍏嶉伄鎸?backdrop-filter
+        setTimeout(function() {
+          if (lh && lh.parentNode) lh.parentNode.removeChild(lh);
+        }, 400);
+      }, 300);
+
+      // === 鏄煎鎸囩ず鍣?+ 涓婚切换 ===
+      function isNightHour(h) {
+        return h <= 4 || h >= 20;
+      }
+
+      var now = new Date();
+      var hour = now.getHours();
+      // 绱㈠紩鏄犲皠: 0=凌晨1鐐? 23=鍗堝0鐐?
+      var activeIndex = hour === 0 ? 23 : hour - 1;
+
+      // 涓婚切换: 暗色 19-3 鏃? 浜壊 4-18 鏃?
+      document.documentElement.className = isNightHour(hour) ? 'dark' : 'light';
+
+      // 鏋勫缓鏄煎鎸囩ず鍣?
+      var hoursContainer = document.getElementById('circadian-hours');
+
+      function setActiveHour(h) {
+        var all = hoursContainer.querySelectorAll('.hour');
+        all.forEach(function(el) {
+          el.classList.remove('active');
+          var ln = el.querySelector('.line');
+          if (ln) ln.classList.remove('active');
+        });
+        if (all[h]) {
+          all[h].classList.add('active');
+          var line = all[h].querySelector('.line');
+          if (line) line.classList.add('active');
+        }
+        // 绉婚櫎鏃ф皵娉?
+        var oldBubble = hoursContainer.querySelector('.bubble');
+        if (oldBubble) oldBubble.remove();
+        // 鍒涘缓鏂版皵娉?
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        var dh = h === 23 ? 0 : h + 1;
+        var isDark = isNightHour(dh);
+        if (isDark) {
+          bubble.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>';
+        } else {
+          bubble.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#EDE7DE" stroke-width="2" stroke-linecap="round"/></svg>';
+        }
+        all[h].insertBefore(bubble, all[h].firstChild);
+      }
+
+      function handleHourClick(idx) {
+        setActiveHour(idx);
+        currentHour = idx;
+        var displayH = idx === 23 ? 0 : idx + 1;
+        document.documentElement.className = isNightHour(displayH) ? 'dark' : 'light';
+      }
+
+      if (hoursContainer) {
+        for (var i = 0; i < 24; i++) {
+          var hourEl = document.createElement('div');
+          hourEl.className = 'hour';
+
+          function dh(i) { return i === 23 ? 0 : i + 1; }
+
+          if (i === activeIndex) {
+            hourEl.classList.add('active');
+            var bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            var isDark = isNightHour(dh(i));
+            if (isDark) {
+              bubble.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>';
+            } else {
+              bubble.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+            }
+            hourEl.appendChild(bubble);
+          }
+
+          var lineHolder = document.createElement('div');
+          lineHolder.className = 'line-holder';
+
+          var line = document.createElement('div');
+          line.className = 'line';
+          if (isNightHour(dh(i))) line.classList.add('fill');
+          if (i === activeIndex) {
+            line.classList.add('active');
+          }
+
+          lineHolder.appendChild(line);
+          hourEl.appendChild(lineHolder);
+
+          (function(idx) {
+            hourEl.addEventListener('mouseenter', function() {
+              var all = hoursContainer.querySelectorAll('.hour');
+              all.forEach(function(el) { el.classList.remove('hover', 'hover-adj'); });
+              if (all[idx]) all[idx].classList.add('hover');
+              if (idx > 0 && all[idx - 1]) all[idx - 1].classList.add('hover-adj');
+              if (idx < 23 && all[idx + 1]) all[idx + 1].classList.add('hover-adj');
+            });
+            hourEl.addEventListener('mouseleave', function() {
+              var all = hoursContainer.querySelectorAll('.hour');
+              all.forEach(function(el) { el.classList.remove('hover', 'hover-adj'); });
+            });
+            hourEl.addEventListener('click', function() { handleHourClick(idx); });
+          })(i);
+
+          hoursContainer.appendChild(hourEl);
+        }
+      }
+      // ===== 项目弹窗 =====
+      var modalBackdrop = document.getElementById('modal-backdrop');
+      var modalPanel = document.getElementById('modal-panel');
+      var modalContent = document.getElementById('modal-content');
+      var modalClose = document.getElementById('modal-close');
+      var isModalOpen = false;
+      var sourceCard = null;
+
+      function parseMarkdown(md) {
+        var html = '';
+        var lines = md.split('\n');
+
+        var i = 0;
+        var inList = false;
+        var calloutIcons = {
+          note: '&#128221;', tip: '&#128161;', important: '&#11088;',
+          warning: '&#9888;&#65039;', caution: '&#128680;'
+        };
+
+        while (i < lines.length) {
+          var line = lines[i];
+
+          // 绌鸿 鈥?鍏堥棴鍚堝垪琛ㄥ啀閲嶇疆
+          if (!line.trim()) {
+            if (inList) { html += '</ul>'; inList = false; }
+            i++;
+            continue;
+          }
+
+          // 鍒嗗壊绾?
+          if (/^[-*]{3,}\s*$/.test(line)) {
+            inList = false;
+            html += '<hr>';
+            i++; continue;
+          }
+
+          // 寮曠敤鍧?/ 鏍囨敞妗?
+          var quoteMatch = line.match(/^>\s*(.*)/);
+          if (quoteMatch) {
+            inList = false;
+            var quoteLines = [];
+            while (i < lines.length && /^>\s*(.*)/.test(lines[i])) {
+              quoteLines.push(lines[i].replace(/^>\s?/, ''));
+              i++;
+            }
+            var quoteBody = quoteLines.join('\n');
+            var calloutMatch = quoteBody.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)/i);
+            if (calloutMatch) {
+              var type = calloutMatch[1].toLowerCase();
+              var title = calloutMatch[2] || type.charAt(0).toUpperCase() + type.slice(1);
+              var body = quoteBody.slice(calloutMatch[0].length).replace(/^\n+/, '');
+              var icon = calloutIcons[type] || '';
+              html += '<div class="md-callout md-callout-' + type + '">';
+              html += '<div class="md-callout-header"><span class="md-callout-icon">' + icon + '</span><span>' + title + '</span></div>';
+              if (body.trim()) html += '<div class="md-callout-body">' + body.replace(/\n/g, '<br>') + '</div>';
+              html += '</div>';
+            } else {
+              html += '<blockquote><p>' + quoteBody.replace(/\n/g, '<br>') + '</p></blockquote>';
+            }
+            continue;
+          }
+
+          // 图片
+          var imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
+          if (imgMatch) {
+            inList = false;
+            html += '<p style="text-align:center"><img src="' + imgMatch[2] + '" alt="' + imgMatch[1] + '" loading="lazy" /></p>';
+            i++; continue;
+          }
+
+          // 鏍囬
+          var hMatch = line.match(/^(#{1,6})\s+(.+)/);
+          if (hMatch) {
+            inList = false;
+            var level = hMatch[1].length;
+            var text = hMatch[2];
+            html += '<h' + level + '>' + text + '</h' + level + '>';
+            i++; continue;
+          }
+
+          // 鏃犲簭鍒楄〃
+          var liMatch = line.match(/^-\s+(.+)/);
+          if (liMatch) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += '<li>' + liMatch[1] + '</li>';
+            i++; continue;
+          } else if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+
+          // 段落
+          html += '<p>' + line + '</p>';
+          i++;
+        }
+
+        if (inList) html += '</ul>';
+
+        // 加粗
+        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+        return html;
+      }
+
+      function openModal(cardEl, mdPath) {
+        if (isModalOpen) return;
+        isModalOpen = true;
+        sourceCard = cardEl;
+
+        var rect = cardEl.getBoundingClientRect();
+        var borderRadius = getComputedStyle(cardEl).borderRadius || '64px';
+        var maxW = Math.min(window.innerWidth - 80, 960);
+        var targetLeft = (window.innerWidth - maxW) / 2;
+
+        // 鍒濆鐘舵€?= 鍗＄墖浣嶇疆鍜屽昂瀵?
+        modalPanel.style.display = 'block';
+        modalPanel.style.position = 'fixed';
+        modalPanel.style.top = rect.top + 'px';
+        modalPanel.style.left = rect.left + 'px';
+        modalPanel.style.width = rect.width + 'px';
+        modalPanel.style.height = rect.height + 'px';
+        modalPanel.style.maxWidth = 'none';
+        modalPanel.style.borderRadius = borderRadius;
+        modalPanel.style.transform = 'scale(1)';
+        modalPanel.style.opacity = '0.3';
+        modalPanel.style.visibility = 'visible';
+        modalPanel.style.overflow = 'hidden';
+        modalPanel.style.transition = 'none';
+        modalContent.classList.remove('visible');
+        modalContent.innerHTML = '';
+
+        // 闅愯棌鍘熷鍗＄墖
+        sourceCard.classList.add('card-hidden');
+
+        document.body.classList.add('modal-open');
+
+        // 鏄剧ず閬僵
+        requestAnimationFrame(function() {
+          modalBackdrop.classList.add('open');
+
+          // 灞曞紑闈㈡澘 鈥?浣嶇疆銆佸昂瀵搞€侀€忔槑搴﹀拰閬僵鍚屾椂杩囨浮
+          requestAnimationFrame(function() {
+            modalPanel.style.transition =
+              'top 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
+              'left 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
+              'width 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
+              'height 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
+              'border-radius 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
+              'opacity 0.35s ease';
+            modalPanel.style.top = '40px';
+            modalPanel.style.left = targetLeft + 'px';
+            modalPanel.style.width = maxW + 'px';
+            modalPanel.style.maxWidth = maxW + 'px';
+            modalPanel.style.height = 'calc(100% - 80px)';
+            modalPanel.style.borderRadius = '20px';
+            modalPanel.style.opacity = '1';
+          });
+
+          // 鍔犺浇鍐呭
+          fetch(mdPath)
+            .then(function(res) { return res.text(); })
+            .then(function(text) {
+              modalContent.innerHTML = parseMarkdown(text);
+              setTimeout(function() {
+                modalContent.classList.add('visible');
+                modalPanel.style.overflow = '';
+              }, 350);
+            })
+            .catch(function() {
+              modalContent.innerHTML = '<p style="text-align:center;margin-top:100px">鍔犺浇澶辫触锛岃嫢鍒锋柊椤甸潰鍚庨棶棰樹緷鏃э紝璇疯仈绯绘垜銆?br><a href="mailto:helloyujiaxu@foxmail.com" style="color:inherit;text-decoration:none;">helloyujiaxu@foxmail.com</a></p>';
+              setTimeout(function() {
+                modalContent.classList.add('visible');
+                modalPanel.style.overflow = '';
+              }, 350);
+            });
+        });
+      }
+
+      function closeModal() {
+        if (!isModalOpen || !sourceCard) return;
+        isModalOpen = false;
+
+        var rect = sourceCard.getBoundingClientRect();
+        var borderRadius = getComputedStyle(sourceCard).borderRadius || '64px';
+
+        modalContent.classList.remove('visible');
+        modalBackdrop.classList.remove('open');
+        modalPanel.style.maxWidth = 'none';
+
+        modalPanel.style.transition =
+          'top 0.3s cubic-bezier(0.32, 0.72, 0, 1), ' +
+          'left 0.3s cubic-bezier(0.32, 0.72, 0, 1), ' +
+          'width 0.3s cubic-bezier(0.32, 0.72, 0, 1), ' +
+          'height 0.3s cubic-bezier(0.32, 0.72, 0, 1), ' +
+          'border-radius 0.3s cubic-bezier(0.32, 0.72, 0, 1), ' +
+          'opacity 0.3s ease';
+        modalPanel.style.top = rect.top + 'px';
+        modalPanel.style.left = rect.left + 'px';
+        modalPanel.style.width = rect.width + 'px';
+        modalPanel.style.height = rect.height + 'px';
+        modalPanel.style.borderRadius = borderRadius;
+        modalPanel.style.opacity = '0';
+
+        setTimeout(function() {
+          modalPanel.style.visibility = 'hidden';
+          modalContent.innerHTML = '';
+          // 鎭㈠鍘熷鍗＄墖
+          if (sourceCard) sourceCard.classList.remove('card-hidden');
+          sourceCard = null;
+          document.body.classList.remove('modal-open');
+        }, 300);
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', function(e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // 鍗＄墖鐐瑰嚮 鈫?Markdown 映射
+      var cardMap = [
+        { selector: '.card-purple .card-inner', path: 'assets/docs/markdown/TalkLan.md' },
+        { selector: '.card-teal .card-inner', path: 'assets/docs/markdown/ZeroCarbonPlayer.md' },
+        { selector: '.card-orange .card-inner', path: 'assets/docs/markdown/WasteVision&FlameVision.md' },
+        { selector: '.card-blue .card-inner', path: 'assets/docs/markdown/DeepCrack.md' }
+      ];
+
+      cardMap.forEach(function(entry) {
+        var inner = document.querySelector(entry.selector);
+        if (inner) {
+          var card = inner.closest('.card');
+          if (card) {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', function(e) {
+              e.preventDefault();
+              openModal(card, entry.path);
+            });
+          }
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
