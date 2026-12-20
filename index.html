@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="dark light" />
   <link rel="preload" href="assets/fonts/acorn.woff" as="font" crossorigin />
   <link rel="preload" href="assets/fonts/gt.woff" as="font" crossorigin />
-  <link rel="preload" href="assets/fonts/YouSheBiaoTiHei-2.ttf" as="font" crossorigin />
+  <link rel="preload" href="assets/fonts/youshe-subset.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face {
       font-family: 'Acorn';
@@ -37,7 +37,7 @@
     }
     @font-face {
       font-family: 'YouShe';
-      src: url('assets/fonts/YouSheBiaoTiHei-2.ttf') format('truetype');
+      src: url('assets/fonts/youshe-subset.woff2') format('woff2');
       unicode-range: U+4E00-9FFF, U+3400-4DBF, U+2F00-2FDF;
       font-weight: 700;
       font-display: swap;
@@ -1136,7 +1136,7 @@
       .subtitle-wrapper { padding: 0 4px; margin-bottom: 28px; }
       .subtitle-wrapper p {
         font-size: 15px; line-height: 1.75;
-        max-width: none; text-wrap: pretty;
+        max-width: 17.6em; text-wrap: balance; letter-spacing: .01em;
       }
 
       /* 卡片：预览图按卡片宽度缩放，不再被裁出半个窗口 */
