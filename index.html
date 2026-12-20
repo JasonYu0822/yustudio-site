@@ -1010,9 +1010,17 @@
       .card-preview figure img { height: auto !important; max-width: 100%; object-fit: contain; }
       .preview-droplette { left: auto !important; right: 0 !important; margin: 0 !important; }
       .card-flourish { width: 100% !important; height: auto !important; }
-      .preview-dual { min-height: 200px; }
-      .preview-dual .img-back { width: 48%; top: 5px; left: 3%; transform: rotate(-3deg); }
-      .preview-dual .img-front { width: 48%; top: 25px; left: 35%; transform: rotate(4deg); }
+      /* 双图卡片（.preview-dual）统一版式（≤768px 生效）：
+         两图脱离原来的绝对定位，改成正常文档流里的「对角错叠」——
+         后图占 72% 靠左，前图占 72% 靠右并上压 12%（负 margin，按容器宽度百分比算）；
+         合计宽度刚好撑满内宽，高度随图片自身比例自动增长，
+         因此 375 / 390 / 768 任意宽度下都居中、右下不会留空洞。 */
+      .preview-dual { aspect-ratio: auto; height: auto; min-height: 0; }
+      .preview-dual .image-holder { width: 100% !important; height: auto !important; }
+      .preview-dual figure.stacked-figures { display: block; position: relative; padding: 10px 0 14px; }
+      .preview-dual .stack-img { position: static; display: block; width: 72%; height: auto; margin: 0; }
+      .preview-dual .img-back { top: auto; left: auto; margin: 0 0 -12% 0; transform: rotate(-2deg); }
+      .preview-dual .img-front { top: auto; left: auto; margin-left: 28%; transform: rotate(3deg); }
       .card:hover .preview-dual .img-back { transform: rotate(-5deg); }
       .card:hover .preview-dual .img-front { transform: rotate(6deg); }
       .hero h1 { font-size: 36px; letter-spacing: -1px; }
@@ -1158,11 +1166,6 @@
         object-fit: cover; object-position: top center;
         border-radius: 16px 16px 0 0;
       }
-      .preview-dual { aspect-ratio: 4 / 3; min-height: 0 !important; }
-      .preview-dual .image-holder { width: 100% !important; height: 100% !important; }
-      .preview-dual .img-back { width: 52%; top: 8px; left: 0; }
-      .preview-dual .img-front { width: 52%; top: 34px; left: 38%; }
-
       /* 进行中 */
       .in-progress { padding: 64px 20px 0; }
       .in-progress h2 {
