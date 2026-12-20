@@ -1219,6 +1219,38 @@
       .card:hover .flourish-icon { opacity: 0; }
     }
 
+    /* ===== 按压反馈（触屏按下 / 桌面左键按下） =====
+       1) 关掉移动端点击时那层蓝色高亮（iOS 的 tap highlight）；
+       2) 触屏与桌面左键都在「按下—松开」时给出收缩反馈，松开由原过渡弹回；
+       3) 一律不用 :active —— :active 在部分浏览器里对右键/中键也会亮，
+          这里只认 pointerdown 且 button === 0，触摸/笔尖天然是 0。 */
+    html { -webkit-tap-highlight-color: transparent; }
+    a, .card, button, .hour, .qr-item {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    a, button, .hour {
+      transition: transform 0.18s cubic-bezier(0.34, 1.2, 0.64, 1),
+        opacity 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card.is-pressed {
+      transform: scale(0.975);
+      box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s cubic-bezier(0.3, 0, 0.2, 1),
+        box-shadow 0.12s ease;
+    }
+    .card.is-pressed .card-inner {
+      transform: translate3d(0, 0.5rem, 0);
+    }
+    a.is-pressed { opacity: 0.55; }
+    .modal-close.is-pressed { transform: scale(0.9); opacity: 0.55; }
+    .hour.is-pressed .line { filter: brightness(0.82); }
+    @media (prefers-reduced-motion: reduce) {
+      .card.is-pressed,
+      a.is-pressed,
+      .modal-close.is-pressed { transform: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1953,6 +1985,60 @@
           document.body.classList.remove('modal-open');
         }, 300);
       }
+
+      // === 按压反馈：移动端触摸与桌面左键共用一套（右键/中键不响应） ===
+      (function () {
+        var SEL = '.card, nav ul li a, footer a, .modal-close, .circadian .hour';
+        var pressed = null;
+
+        function release() {
+          if (!pressed) return;
+          pressed.classList.remove('is-pressed');
+          pressed = null;
+        }
+
+        function hold(el) {
+          if (!el || el === pressed) return;
+          release();
+          pressed = el;
+          el.classList.add('is-pressed');
+        }
+
+        function target(e) {
+          return e.target && e.target.closest ? e.target.closest(SEL) : null;
+        }
+
+        document.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0) return; // 只认左键 / 触摸 / 笔尖
+          var el = target(e);
+          if (!el) return;
+          hold(el);
+          try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        }, { passive: true });
+
+        ['pointerup', 'pointercancel'].forEach(function (type) {
+          document.addEventListener(type, release, { passive: true });
+        });
+
+        document.addEventListener('pointerout', function (e) {
+          if (pressed && !e.relatedTarget) release();
+        }, { passive: true });
+
+        document.addEventListener('dragstart', release, { passive: true });
+        window.addEventListener('blur', release);
+        window.addEventListener('scroll', release, { passive: true });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+          var el = target(e);
+          if (el) hold(el);
+        });
+
+        document.addEventListener('keyup', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+          release();
+        });
+      })();
 
       modalClose.addEventListener('click', closeModal);
       modalBackdrop.addEventListener('click', function(e) {
