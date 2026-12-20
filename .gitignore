@@ -9,3 +9,6 @@ _headers
 DNS-BEFORE.txt
 DNS-AFTER.txt
 *.log
+_dev/
+_drafts/
+_tmp/

@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人作品集</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#243D35" />
+  <meta name="color-scheme" content="dark light" />
   <link rel="preload" href="assets/fonts/acorn.woff" as="font" crossorigin />
   <link rel="preload" href="assets/fonts/gt.woff" as="font" crossorigin />
   <link rel="preload" href="assets/fonts/YouSheBiaoTiHei-2.ttf" as="font" crossorigin />
@@ -1066,6 +1069,153 @@
       footer .qr-popup { right: auto; left: calc(100% + 8px); transform-origin: left bottom; }
       footer .qr-popup img { width: 120px; }
     }
+
+    /* ===== 无文档作品的预览面板 ===== */
+    .modal-content .gallery-tag {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0 36px 10px 0;
+    }
+    .modal-content .gallery-note {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin: 0 36px 1em 0;
+    }
+    .modal-content > h1:first-of-type { padding-right: 36px; }
+    .modal-content.gallery-mode {
+      display: flex;
+      flex-direction: column;
+      justify-content: safe center;
+    }
+
+    /* ===== 键盘可达性：焦点环 ===== */
+    nav ul li a:focus-visible,
+    .card:focus-visible,
+    footer a:focus-visible,
+    .modal-close:focus-visible,
+    #circadian .hour:focus-visible,
+    .qr-item:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 3px;
+    }
+    .card:focus-visible { outline-offset: 4px; }
+
+    /* ===== 移动端优化（≤768px）===== */
+    @media (max-width: 768px) {
+      html { -webkit-text-size-adjust: 100%; }
+      body { overflow-x: hidden; }
+
+      /* 顶部导航：44px 触控热区，胶囊更紧凑 */
+      header {
+        padding: 0 12px;
+        transition: transform .32s cubic-bezier(.4, 0, .2, 1);
+        will-change: transform;
+      }
+      header.nav-hidden { transform: translateY(calc(-100% - 8px)); }
+      .card:active { transform: scale(.985); }
+      nav { height: auto; margin: 12px 0 0; }
+      nav ul { padding: 6px; gap: 2px; border-radius: 24px; }
+      nav ul li a {
+        display: flex; align-items: center; min-height: 44px;
+        padding: 0 12px; font-size: 14px; border-radius: 18px;
+      }
+      nav ul li:first-child a { padding: 0 12px; }
+
+      /* 首屏 */
+      .hero { padding: 96px 20px 0; }
+      .hero h1 {
+        font-size: clamp(28px, 9vw, 40px);
+        letter-spacing: -1px; line-height: 1.12;
+        margin-bottom: 18px; text-wrap: balance;
+      }
+      .content { margin-left: 16px; margin-right: 16px; }
+      .cards-section { margin-top: 32px; }
+      #work { scroll-margin-top: 84px; }
+      .subtitle-wrapper { padding: 0 4px; margin-bottom: 28px; }
+      .subtitle-wrapper p {
+        font-size: 15px; line-height: 1.75;
+        max-width: none; text-wrap: pretty;
+      }
+
+      /* 卡片：预览图按卡片宽度缩放，不再被裁出半个窗口 */
+      .row { gap: 16px; }
+      .row + .row { margin-top: 16px; }
+      .card { height: auto; border-radius: 28px; }
+      .card-wrap { padding: 24px 20px 0; border-radius: 28px; }
+      .card-info { text-align: left; }
+      .card-info .tag { font-size: 12px; letter-spacing: 1.4px; line-height: 1.5; }
+      .card-info h2 { font-size: 30px; line-height: 1.15; text-wrap: balance; }
+      .card-inner { margin-top: 16px; }
+      .card-flourish { display: none !important; }
+      .card-preview { position: relative !important; inset: auto !important; width: 100% !important; }
+      .card-preview .image-holder,
+      .card-preview figure { width: 100% !important; height: auto !important; }
+      .card-preview figure img:not(.stack-img) {
+        width: 100% !important; height: auto !important;
+        max-height: 380px;
+        object-fit: cover; object-position: top center;
+        border-radius: 16px 16px 0 0;
+      }
+      .preview-dual { aspect-ratio: 4 / 3; min-height: 0 !important; }
+      .preview-dual .image-holder { width: 100% !important; height: 100% !important; }
+      .preview-dual .img-back { width: 52%; top: 8px; left: 0; }
+      .preview-dual .img-front { width: 52%; top: 34px; left: 38%; }
+
+      /* 进行中 */
+      .in-progress { padding: 64px 20px 0; }
+      .in-progress h2 {
+        font-size: clamp(30px, 9.4vw, 44px);
+        letter-spacing: -1.5px; text-wrap: balance;
+      }
+      .wip-section { margin-top: 32px; padding-bottom: 56px; }
+
+      /* 页脚 */
+      footer { padding: 56px 16px 8px; margin: 0 4px; gap: 24px; }
+      footer .fun .legal { flex-wrap: wrap; gap: 2px 8px; font-size: 13px; line-height: 1.6; }
+      footer .fun .legal span { white-space: nowrap; }
+      footer .list li { font-size: 15px; }
+      footer .list li.h6 { font-size: 15px; margin-bottom: 12px; }
+      footer .list li a { padding: 12px 0; }
+      footer .qr-item { margin-bottom: 0; padding: 12px 0; }
+      footer .qr-popup { left: calc(100% + 10px); right: auto; bottom: auto; top: 0; transform-origin: left top; }
+      footer .qr-popup img { width: min(200px, 52vw); }
+
+      /* 昼夜指示器 */
+      .circadian { padding: 0 12px 56px; margin-top: 16px; }
+      .circadian .hour::after { content: ''; position: absolute; inset: -10px -3px; }
+
+      /* 弹窗 */
+      .modal-content { padding: 20px 18px 28px; }
+      .modal-close {
+        top: 8px; right: 8px; width: 44px; height: 44px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 26px; border-radius: 50%;
+      }
+      .modal-content h1 { font-size: 24px; margin: 0 0 0.5em; }
+      .modal-content h2 { font-size: 20px; }
+      .modal-content h3 { font-size: 18px; }
+      .modal-content h4, .modal-content h5, .modal-content h6 { font-size: 16px; }
+      .modal-content p,
+      .modal-content ul li { font-size: 15px; line-height: 1.8; margin-bottom: 0.9em; }
+      .modal-content ul { padding-left: 18px; }
+      .modal-content img { margin: 16px auto; border-radius: 10px; }
+      .modal-content blockquote { padding: 6px 14px; }
+      .modal-content .md-callout { padding: 12px 14px; }
+      .md-callout-header { font-size: 14px; }
+      .md-callout-body { font-size: 14.5px; line-height: 1.7; }
+    }
+
+    /* 触屏设备：不要粘住 hover 状态 */
+    @media (hover: none) {
+      .card:hover { transform: none; box-shadow: none; }
+      .card:hover .card-inner { transform: none; }
+      .card:hover .preview-dual .img-back { transform: rotate(-4deg); }
+      .card:hover .preview-dual .img-front { transform: rotate(5deg); }
+      .card:hover .flourish-icon { opacity: 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -1130,7 +1280,7 @@
 
                 <figure>
 
-                   <img src="assets/img/6a11a768eb976.png" alt="AI" loading="lazy" /
+                   <img src="assets/img/6a11a768eb976.png" alt="AI" loading="lazy" />
 
                 </figure>
 
@@ -1158,7 +1308,7 @@
 
                 <figure>
 
-                   <img src="assets/img/6a11a70752c65.png" alt="Articles" loading="lazy" /
+                   <img src="assets/img/6a11a70752c65.png" alt="Articles" loading="lazy" />
 
                 </figure>
 
@@ -1218,7 +1368,7 @@
 
                 <figure>
 
-                   <img src="assets/img/6a11a769820b7.png" alt="DeepCrack" loading="lazy" /
+                   <img src="assets/img/6a11a769820b7.png" alt="DeepCrack" loading="lazy" />
 
                 </figure>
 
@@ -1260,7 +1410,7 @@
 
                 <figure>
 
-                   <img src="assets/img/6a11a7692a740.png" alt="LabSafety" loading="lazy" /
+                   <img src="assets/img/6a11a7692a740.png" alt="LabSafety" loading="lazy" />
 
                 </figure>
 
@@ -1284,7 +1434,7 @@
 
                 <figure>
 
-                   <img src="assets/img/6a11a705f4151.png" alt="Droplette" loading="lazy" /
+                   <img src="assets/img/6a11a705f4151.png" alt="Droplette" loading="lazy" />
 
                 </figure>
 
@@ -1417,6 +1567,24 @@
       updateUlBlur();
       updateTab();
       window.addEventListener('resize', updateTab);
+
+      // === 移动端：向下滚动收起导航，向上滚动或回到顶部时重新出现 ===
+      var headerEl = document.querySelector('header');
+      var lastScrollY = window.scrollY;
+      window.addEventListener('scroll', function() {
+        var y = window.scrollY;
+        if (window.innerWidth > 768) {
+          headerEl.classList.remove('nav-hidden');
+        } else if (y > 160 && y > lastScrollY + 8) {
+          headerEl.classList.add('nav-hidden');
+        } else if (y < lastScrollY - 8 || y <= 160) {
+          headerEl.classList.remove('nav-hidden');
+        }
+        lastScrollY = y;
+      }, { passive: true });
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) headerEl.classList.remove('nav-hidden');
+      });
 
       // === 隐藏加载遮罩 ===
       setTimeout(function() {
@@ -1634,6 +1802,30 @@
         return html;
       }
 
+      // 尚未公开详细文档的作品：用卡片内已有的界面截图组成预览
+      function buildCardGallery(cardEl) {
+        var tagEl = cardEl.querySelector('.tag');
+        var titleEl = cardEl.querySelector('h2');
+        var title = titleEl ? titleEl.textContent.trim() : '作品预览';
+        var imgs = cardEl.querySelectorAll('.card-preview img');
+        var html = '';
+        if (tagEl) {
+          html += '<p class="gallery-tag" style="color:var(--text-secondary);margin-bottom:10px">' + tagEl.textContent.trim() + '</p>';
+        }
+        html += '<h1>' + title + '</h1>';
+        html += '<p class="gallery-note" style="color:var(--text-secondary)">这个作品还没有整理出详细文档，先看看界面截图。</p>';
+        for (var i = 0; i < imgs.length; i++) {
+          var src = imgs[i].getAttribute('src');
+          if (src) {
+            html += '<img src="' + src + '" alt="' + title + ' 界面截图">';
+          }
+        }
+        if (!imgs.length) {
+          html += '<p>接口文档整理中。</p>';
+        }
+        return html;
+      }
+
       function openModal(cardEl, mdPath) {
         if (isModalOpen) return;
         isModalOpen = true;
@@ -1641,7 +1833,12 @@
 
         var rect = cardEl.getBoundingClientRect();
         var borderRadius = getComputedStyle(cardEl).borderRadius || '64px';
-        var maxW = Math.min(window.innerWidth - 80, 960);
+        // 手机端：留 12px 边距，让正文有更多可用宽度
+        var isNarrow = window.innerWidth <= 768;
+        var sidePad = isNarrow ? 12 : 40;
+        var modalTop = isNarrow ? 12 : 40;
+        var modalHeight = isNarrow ? 'calc(100% - 24px)' : 'calc(100% - 80px)';
+        var maxW = Math.min(window.innerWidth - sidePad * 2, 960);
         var targetLeft = (window.innerWidth - maxW) / 2;
 
         // 初始状态 = 卡片位置和尺寸
@@ -1659,6 +1856,7 @@
         modalPanel.style.overflow = 'hidden';
         modalPanel.style.transition = 'none';
         modalContent.classList.remove('visible');
+        modalContent.classList.remove('gallery-mode');
         modalContent.innerHTML = '';
 
         // 隐藏原始卡片
@@ -1679,16 +1877,26 @@
               'height 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
               'border-radius 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
               'opacity 0.35s ease';
-            modalPanel.style.top = '40px';
+            modalPanel.style.top = modalTop + 'px';
             modalPanel.style.left = targetLeft + 'px';
             modalPanel.style.width = maxW + 'px';
             modalPanel.style.maxWidth = maxW + 'px';
-            modalPanel.style.height = 'calc(100% - 80px)';
+            modalPanel.style.height = modalHeight;
             modalPanel.style.borderRadius = '20px';
             modalPanel.style.opacity = '1';
           });
 
           // 加载内容
+          if (!mdPath) {
+            modalContent.classList.add('gallery-mode');
+            modalContent.innerHTML = buildCardGallery(cardEl);
+            setTimeout(function() {
+              modalContent.classList.add('visible');
+              modalPanel.style.overflow = '';
+            }, 350);
+            return;
+          }
+
           fetch(mdPath)
             .then(function(res) { return res.text(); })
             .then(function(text) {
@@ -1756,7 +1964,9 @@
         { selector: '.card-purple .card-inner', path: 'assets/docs/markdown/TalkLan.md' },
         { selector: '.card-teal .card-inner', path: 'assets/docs/markdown/ZeroCarbonPlayer.md' },
         { selector: '.card-orange .card-inner', path: 'assets/docs/markdown/WasteVision&FlameVision.md' },
-        { selector: '.card-blue .card-inner', path: 'assets/docs/markdown/DeepCrack.md' }
+        { selector: '.card-blue .card-inner', path: 'assets/docs/markdown/DeepCrack.md' },
+        { selector: '.card-white .card-inner', path: null },
+        { selector: '.card-dark .card-inner', path: null }
       ];
 
       cardMap.forEach(function(entry) {
@@ -1765,9 +1975,19 @@
           var card = inner.closest('.card');
           if (card) {
             card.style.cursor = 'pointer';
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            var cardTitle = card.querySelector('h2');
+            card.setAttribute('aria-label', '查看作品：' + (cardTitle ? cardTitle.textContent.trim() : ''));
             card.addEventListener('click', function(e) {
               e.preventDefault();
               openModal(card, entry.path);
+            });
+            card.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                openModal(card, entry.path);
+              }
             });
           }
         }
