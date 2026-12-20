@@ -1,6 +1,6 @@
 # 零碳玩家
 
-![ZCP_showcase](../../img/6a11a8d35172d.png)
+![ZCP_showcase](https://free.picui.cn/free/2026/05/23/6a11a8d35172d.png)
 
 ## 作品简介
 
@@ -13,22 +13,22 @@
 **低碳行为记录**
 用户可将日常环保行为录入系统，例如“步行通勤20分钟”“午餐选择素食”“完成垃圾分类”。系统会估算每项行为对应减少的碳排放量，帮助用户量化自己的贡献。
 
-![ZCP_collect](../../img/6a11a89dd6d5b.png)
+![ZCP_collect](https://free.picui.cn/free/2026/05/23/6a11a89dd6d5b.png)
 
 **每日任务与长期挑战**
 系统每日推送若干低碳任务，如“步行出行”“自带购物袋”“节约用水”，完成后可获得经验值。同时设有阶段性挑战目标，例如“连续一周不使用私家车”“连续一周素食”，完成后的成就感更强。
 
-![ZCP_task](../../img/6a11a8d32af50.png)
+![ZCP_task](https://free.picui.cn/free/2026/05/23/6a11a8d32af50.png)
 
 **成就体系**
 当用户累计完成一定次数的行为、或累计减碳量达到特定阈值后，系统会解锁相应的成就徽章。每个徽章对应一项具体的环保贡献。
 
-![ZCP_honor](../../img/6a11a8a2e74f9.png)
+![ZCP_honor](https://free.picui.cn/free/2026/05/23/6a11a8a2e74f9.png)
 
 **环保故事**
 应用内置一系列环保主题的互动故事。每个章节需消耗用户积累的减碳量来解锁，行动越多，可阅读的内容越多。故事配有四格漫画，增强阅读的生动性。故事部分完全由AI打造，无论是应用内置还是社区创意制作都只需要提供
 
-![ZCP_story](../../img/6a11a8d3572c4.png)
+![ZCP_story](https://free.picui.cn/free/2026/05/23/6a11a8d3572c4.png)
 
 > [!WARNING]
 >
@@ -37,7 +37,7 @@
 **故事创作**
 用户可自行创作环保主题故事，包括设定章节结构、编写大纲、配置漫画提示词。完成的作品可对外分享。
 
-![ZCP_creator](../../img/6a11a8ae5cbed.png)
+![ZCP_creator](https://free.picui.cn/free/2026/05/23/6a11a8ae5cbed.png)
 
 ## 设计亮点
 

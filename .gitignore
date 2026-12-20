@@ -1,5 +1,11 @@
-﻿_tools/
+_tools/
+_orig/
+_shots/
 MIGRATION.md
+MIGRATION-LOG.md
+MIGRATION-NETLIFY-DRAFT.md
 netlify.toml
 _headers
+DNS-BEFORE.txt
+DNS-AFTER.txt
 *.log

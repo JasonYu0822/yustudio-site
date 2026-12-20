@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>涓汉浣滃搧闆</title>
+  <title>个人作品集</title>
   <link rel="preload" href="assets/fonts/acorn.woff" as="font" crossorigin />
   <link rel="preload" href="assets/fonts/gt.woff" as="font" crossorigin />
   <link rel="preload" href="assets/fonts/YouSheBiaoTiHei-2.ttf" as="font" crossorigin />
@@ -69,7 +69,7 @@
 
     html { scroll-behavior: smooth; overflow-x: hidden; }
 
-    /* ===== 鍏ュ満鍔ㄧ敾 ===== */
+    /* ===== 入场动画 ===== */
     @keyframes fade-in {
       0%   { opacity: 0; }
       100% { opacity: 1; }
@@ -112,7 +112,7 @@
     }
     img { display: block; max-width: none; }
 
-    /* ===== 渐变背景 (暖金 鈫?青绿) ===== */
+    /* ===== 渐变背景 (暖金 → 青绿) ===== */
     @keyframes aura-fade-in {
       0%   { opacity: 0; }
       100% { opacity: 1; }
@@ -146,7 +146,7 @@
       transition: opacity 1s ease;
     }
 
-    /* 娓愬彉閬僵 */
+    /* 渐变遮罩 */
     .gradient-mask {
       position: absolute;
       top: 0;
@@ -175,7 +175,7 @@
       );
     }
 
-    /* ===== 瀵艰埅鏍?===== */
+    /* ===== 导航栏 ===== */
     header {
       position: fixed;
       top: 0;
@@ -256,7 +256,7 @@
       display: inline;
     }
 
-    /* ===== 涓昏觉区 ===== */
+    /* ===== 主视觉区 ===== */
     .hero {
       position: relative;
       z-index: 10;
@@ -282,7 +282,7 @@
       transition: color 0.6s ease;
     }
 
-    /* 瑁呴グ星星 */
+    /* 装饰星星 */
     .star {
       position: absolute;
       pointer-events: none;
@@ -292,7 +292,7 @@
     .star-1 { left: 421px; top: 400px; width: 68px; height: 68px; }
     .star-2 { left: 1384px; top: 160px; width: 66px; height: 66px; }
 
-    /* ===== 鍐呭鍖?===== */
+    /* ===== 内容区 ===== */
     .content {
       position: relative;
       width: 1600px;
@@ -317,7 +317,7 @@
       transition: color 0.6s ease;
     }
 
-    /* ===== 鍗＄墖 ===== */
+    /* ===== 卡片 ===== */
     .cards-section { margin-top: 95px; }
 
     .card {
@@ -384,7 +384,7 @@
     .card-dark .card-info h2,
     .card-dark .card-info .tag { color: var(--white); }
 
-    /* 鎮仠鏃跺唴閮ㄤ笅绉?*/
+    /* 悬停时内部下移 */
     .card-inner {
       position: relative;
       margin-top: 42px;
@@ -401,7 +401,7 @@
       transform: translate3d(0, 1rem, 0);
     }
 
-    /* 图片容器 鈥?缁濆瀹氫綅锛屾孩鍑哄崱鐗囪竟鐣?*/
+    /* 图片容器 — 绝对定位，溢出卡片边界 */
     .card-preview {
       position: absolute;
       top: 0;
@@ -525,7 +525,7 @@
       object-fit: contain;
     }
 
-    /* 瑁呴グ SVG 鈥?鍦?card-wrap 澶栭儴锛屽彲婧㈠嚭鍗＄墖杈圭晫 */
+    /* 装饰 SVG — 在 card-wrap 外部，可溢出卡片边界 */
     .card-flourish {
       position: absolute;
       top: 0; left: 0;
@@ -551,12 +551,12 @@
     }
 
 
-    /* ===== 琛屽竷灞€ ===== */
+    /* ===== 行布局 ===== */
     #work { scroll-margin-top: 120px; }
     .row { display: flex; gap: 64px; }
     .row + .row { margin-top: 96px; }
 
-    /* ===== 进行中爣棰?===== */
+    /* ===== 进行中标题 ===== */
     .in-progress {
       text-align: center;
       padding: 180px 152px 0;
@@ -571,7 +571,7 @@
       transition: color 0.6s ease;
     }
 
-    /* ===== 鏈畬鎴愪綔鍝?===== */
+    /* ===== 未完成作品 ===== */
     .wip-section { margin-top: 95px; padding-bottom: 180px; }
 
     /* ===== 底部 ===== */
@@ -684,7 +684,7 @@
       grid-column: 20 / 23;
     }
 
-    /* ===== 鏄煎鎸囩ず鍣?===== */
+    /* ===== 昼夜指示器 ===== */
     .circadian {
       display: flex;
       flex-direction: column;
@@ -719,7 +719,7 @@
       overflow: hidden;
       position: relative;
     }
-    /* 鍩哄噯绾?*/
+    /* 基准线 */
     .circadian .line {
       width: 2px;
       height: 40px;
@@ -729,17 +729,17 @@
       opacity: 1;
       transition: transform 0.5s cubic-bezier(0, 0.49, 0, 1.49), opacity 0.3s linear;
     }
-    /* 澶滈棿鏃舵 鈥?娣″寲涓嬫矇 */
+    /* 夜间时段 — 淡化下沉 */
     .circadian .line.fill {
       opacity: 0.2;
       transform: translate3d(0px, 27px, 0px);
     }
-    /* 当前时刻 鈥?上提 */
+    /* 当前时刻 — 上提 */
     .circadian .hour.active .line {
       transform: translate3d(0px, -5px, 0px) !important;
       opacity: 1 !important;
     }
-    /* 浠绘剰鏃跺埢鎮仠锛堝綋鍓嶆椂鍒婚櫎澶栵級 */
+    /* 任意时刻悬停（当前时刻除外） */
     .circadian .hour:hover .line:not(.active),
     .circadian .hour.hover .line:not(.active) {
       transform: translate3d(0px, 3px, 0px) !important;
@@ -953,7 +953,7 @@
     .md-callout-caution { border-color: #E5534B; }
     .md-callout-caution .md-callout-header { color: #E5534B; }
 
-    /* ===== 鍝嶅簲寮?===== */
+    /* ===== 响应式 ===== */
     @media (max-width: 1800px) {
       nav { max-width: none; margin: 20px 80px 0; }
       .content { width: auto; margin-left: 80px; margin-right: 80px; }
@@ -1072,14 +1072,14 @@
 
   <div id="load-holder"></div>
 
-  <!-- ==================== 瀵艰埅鏍?==================== -->
+  <!-- ==================== 导航栏 ==================== -->
   <header id="site-header">
     <nav>
       <ul>
         <div class="tab" id="nav-tab"></div>
         <li><a href="#work">作品 <span class="slash">/</span></a></li>
         <li><a href="#notes">进行中</a></li>
-        <li><a href="#contact">鑱旂郴鎴</a></li>
+        <li><a href="#contact">联系我</a></li>
       </ul>
     </nav>
   </header>
@@ -1092,27 +1092,27 @@
     </div>
   </div>
 
-  <!-- ==================== 涓昏觉区 ==================== -->
+  <!-- ==================== 主视觉区 ==================== -->
   <section id="about" class="hero anim-slide" style="animation-delay: 0.25s">
     <svg class="star star-1" viewBox="0 0 68 68" fill="none"><path d="m29.201 4.40976c1.4024-4.795399 8.1956-4.795399 9.598 0l4.8413 16.55444c.4787 1.6368 1.7587 2.9168 3.3955 3.3955l16.5544 4.8413c4.7954 1.4024 4.7954 8.1956 0 9.598l-16.5544 4.8413c-1.6368.4787-2.9168 1.7587-3.3955 3.3955l-4.8413 16.5544c-1.4024 4.7954-8.1956 4.7954-9.598 0l-4.8413-16.5544c-.4787-1.6368-1.7587-2.9168-3.3955-3.3955l-16.55444-4.8413c-4.795399-1.4024-4.795399-8.1956 0-9.598l16.55444-4.8413c1.6368-.4787 2.9168-1.7587 3.3955-3.3955z" fill="#fff"/></svg>
     <svg class="star star-2" viewBox="0 0 66 66" fill="none"><path d="m28.1267 4.23225c1.1879-5.175299 8.5587-5.175287 9.7466.00001l3.7596 16.38014c.4287 1.8676 1.8871 3.326 3.7547 3.7547l16.3802 3.7596c5.1752 1.1879 5.1752 8.5587-.0001 9.7466l-16.3801 3.7596c-1.8676.4287-3.326 1.8871-3.7547 3.7547l-3.7596 16.3802c-1.1879 5.1752-8.5587 5.1752-9.7466-.0001l-3.7596-16.3801c-.4287-1.8676-1.8871-3.326-3.7547-3.7547l-16.38015-3.7596c-5.175299-1.1879-5.175287-8.5587.00001-9.7466l16.38014-3.7596c1.8676-.4287 3.326-1.8871 3.7547-3.7547z" fill="#fff"/></svg>
     <h1>
-      <span>鍡紝鎴戞槸浣欏鏃</span>
+      <span>嗨，我是余家旭</span>
       <span>这是我的个人作品集</span>
     </h1>
   </section>
 
-  <!-- ==================== 鍓爣棰?==================== -->
+  <!-- ==================== 副标题 ==================== -->
   <div class="content anim-slide" style="animation-delay: 0.75s">
     <div class="subtitle-wrapper">
-      <p class="subtitle">閫犲寲澧冨紩浜虹暀姝ワ紝涓嶈钘╃娓¤交鑸熴€<br>我渴望创造引人入胜、触手可及且以人为本的体验。</p>
+      <p class="subtitle">造化境引人留步，不设藩篱渡轻舟。<br>我渴望创造引人入胜、触手可及且以人为本的体验。</p>
     </div>
   </div>
 
-  <!-- ==================== 浣滃搧鍗＄墖 ==================== -->
+  <!-- ==================== 作品卡片 ==================== -->
   <div id="work" class="content cards-section anim-slide" style="animation-delay: 1.0s">
 
-    <!-- 绗竴琛?-->
+    <!-- 第一行 -->
     <div class="row">
       <div class="card card-narrow card-purple">
         <div class="card-flourish">
@@ -1121,7 +1121,7 @@
         <div class="card-wrap">
           <div class="card-info">
             <span class="tag">面向校园场景的AI Agent助手</span>
-            <h2>智能小兰</h2>
+            <h2>智语小兰</h2>
           </div>
           <div class="card-inner">
             <div class="card-preview preview-ai">
@@ -1170,7 +1170,7 @@
       </div>
     </div>
 
-    <!-- 绗簩琛?-->
+    <!-- 第二行 -->
     <div class="row">
       <div class="card card-wide card-orange">
         <div class="card-flourish">
@@ -1232,19 +1232,19 @@
 
   </div>
 
-  <!-- ==================== 进行中爣棰?==================== -->
+  <!-- ==================== 进行中标题 ==================== -->
   <section id="notes" class="in-progress anim-slide" style="animation-delay: 1.0s">
-    <h2>灏氭湭瀹屽伐鐨勪綔鍝</h2>
+    <h2>尚未完工的作品</h2>
   </section>
 
-  <!-- ==================== WIP 鍓爣棰?==================== -->
+  <!-- ==================== WIP 副标题 ==================== -->
   <div class="content anim-slide" style="animation-delay: 1.0s">
     <div class="subtitle-wrapper">
-      <p class="subtitle">涓斿皢鏈珶鐣欏ぉ鍦帮紝琛屾瓕涓嶈緧姝ｉ€㈤銆<br>这些作品还未完成，但脚步未停，正赴下一场山海。</p>
+      <p class="subtitle">且将未竟留天地，行歌不辍正逢风。<br>这些作品还未完成，但脚步未歇，正赴下一场山海。</p>
     </div>
   </div>
 
-  <!-- ==================== WIP 鍗＄墖 ==================== -->
+  <!-- ==================== WIP 卡片 ==================== -->
   <div id="play" class="content wip-section anim-slide" style="animation-delay: 1.0s">
     <div class="row">
       <div class="card card-wide card-white">
@@ -1274,7 +1274,7 @@
       <div class="card card-narrow card-dark">
         <div class="card-wrap">
           <div class="card-info">
-            <span class="tag">聋哑人＋声纹辅助工具</span>
+            <span class="tag">聋哑人士声学辅助工具</span>
             <h2>回响</h2>
           </div>
           <div class="card-inner">
@@ -1301,9 +1301,9 @@
   <footer id="contact" class="anim-slide" style="animation-delay: 1.0s">
     <div class="fun">
       <div class="legal">
-        <span>© 2026 浣欏鏃</span>
-        <span>—</span>
-        <span>Made with PASSION. 🌟</span>
+        <span>© 2026 余家旭</span>
+        <span>•</span>
+        <span>Made with PASSION.🌟</span>
       </div>
     </div>
     <ul class="list elsewheres">
@@ -1311,13 +1311,13 @@
       <li class="qr-item" tabindex="0">
         <span class="qr-text">QQ</span>
         <span class="qr-popup">
-          <img src="assets/img/6a11a7082014d.png" alt="QQ二维码 />
+          <img src="assets/img/6a11a7082014d.png" alt="QQ二维码" />
         </span>
       </li>
       <li class="qr-item" tabindex="0">
         <span class="qr-text">微信</span>
         <span class="qr-popup">
-          <img src="assets/img/6a11a706d97b0.png" alt="微信浜岀淮鐮? />
+          <img src="assets/img/6a11a706d97b0.png" alt="微信二维码" />
         </span>
       </li>
     </ul>
@@ -1327,10 +1327,10 @@
     </ul>
   </footer>
 
-  <!-- ==================== 鏄煎鎸囩ず鍣?==================== -->
+  <!-- ==================== 昼夜指示器 ==================== -->
   <div class="circadian">
     <div class="hours" id="circadian-hours">
-      <!-- JS 鍔ㄦ€佺敓鎴?24 小时 -->
+      <!-- JS 动态生成 24 小时 -->
     </div>
   </div>
 
@@ -1367,7 +1367,7 @@
         draw();
       }
 
-      // === 瀵艰埅鏍忔粴鍔ㄦā绯?+ Tab 鎸囩ず鍣?===
+      // === 导航栏滚动模糊 + Tab 指示器 ===
       var tab = document.getElementById('nav-tab');
       var navUl = document.querySelector('nav ul');
 
@@ -1376,7 +1376,7 @@
         var activeLink = null;
         var isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
 
-        // 鑱旂郴锛氳Е搴曟垨鑷韩杩涘叆瑙嗗彛鏃舵縺娲?
+        // 联系：触底或自身进入视口时激活
         var contact = document.getElementById('contact');
         if (contact && (isBottom || contact.getBoundingClientRect().top <= 400)) {
           activeLink = document.querySelector('nav ul li a[href="#contact"]');
@@ -1418,30 +1418,30 @@
       updateTab();
       window.addEventListener('resize', updateTab);
 
-      // === 闅愯棌鍔犺浇閬僵 ===
+      // === 隐藏加载遮罩 ===
       setTimeout(function() {
         var lh = document.getElementById('load-holder');
         if (lh) lh.classList.add('hidden');
-        // 杩囨浮缁撴潫鍚庣Щ闄?DOM锛岄伩鍏嶉伄鎸?backdrop-filter
+        // 过渡结束后移除 DOM，避免遮挡 backdrop-filter
         setTimeout(function() {
           if (lh && lh.parentNode) lh.parentNode.removeChild(lh);
         }, 400);
       }, 300);
 
-      // === 鏄煎鎸囩ず鍣?+ 涓婚切换 ===
+      // === 昼夜指示器 + 主题切换 ===
       function isNightHour(h) {
         return h <= 4 || h >= 20;
       }
 
       var now = new Date();
       var hour = now.getHours();
-      // 绱㈠紩鏄犲皠: 0=凌晨1鐐? 23=鍗堝0鐐?
+      // 索引映射: 0=凌晨1点, 23=午夜0点
       var activeIndex = hour === 0 ? 23 : hour - 1;
 
-      // 涓婚切换: 暗色 19-3 鏃? 浜壊 4-18 鏃?
+      // 主题切换: 暗色 19-3 时, 亮色 4-18 时
       document.documentElement.className = isNightHour(hour) ? 'dark' : 'light';
 
-      // 鏋勫缓鏄煎鎸囩ず鍣?
+      // 构建昼夜指示器
       var hoursContainer = document.getElementById('circadian-hours');
 
       function setActiveHour(h) {
@@ -1456,10 +1456,10 @@
           var line = all[h].querySelector('.line');
           if (line) line.classList.add('active');
         }
-        // 绉婚櫎鏃ф皵娉?
+        // 移除旧气泡
         var oldBubble = hoursContainer.querySelector('.bubble');
         if (oldBubble) oldBubble.remove();
-        // 鍒涘缓鏂版皵娉?
+        // 创建新气泡
         var bubble = document.createElement('div');
         bubble.className = 'bubble';
         var dh = h === 23 ? 0 : h + 1;
@@ -1552,27 +1552,27 @@
         while (i < lines.length) {
           var line = lines[i];
 
-          // 绌鸿 鈥?鍏堥棴鍚堝垪琛ㄥ啀閲嶇疆
+          // 空行 — 先闭合列表再重置
           if (!line.trim()) {
             if (inList) { html += '</ul>'; inList = false; }
             i++;
             continue;
           }
 
-          // 鍒嗗壊绾?
+          // 分割线
           if (/^[-*]{3,}\s*$/.test(line)) {
             inList = false;
             html += '<hr>';
             i++; continue;
           }
 
-          // 寮曠敤鍧?/ 鏍囨敞妗?
+          // 引用块 / 标注框
           var quoteMatch = line.match(/^>\s*(.*)/);
           if (quoteMatch) {
             inList = false;
             var quoteLines = [];
             while (i < lines.length && /^>\s*(.*)/.test(lines[i])) {
-              quoteLines.push(lines[i].replace(/^>\s*/, ''));
+              quoteLines.push(lines[i].replace(/^>\s?/, ''));
               i++;
             }
             var quoteBody = quoteLines.join('\n');
@@ -1600,7 +1600,7 @@
             i++; continue;
           }
 
-          // 鏍囬
+          // 标题
           var hMatch = line.match(/^(#{1,6})\s+(.+)/);
           if (hMatch) {
             inList = false;
@@ -1610,7 +1610,7 @@
             i++; continue;
           }
 
-          // 鏃犲簭鍒楄〃
+          // 无序列表
           var liMatch = line.match(/^-\s+(.+)/);
           if (liMatch) {
             if (!inList) { html += '<ul>'; inList = true; }
@@ -1644,7 +1644,7 @@
         var maxW = Math.min(window.innerWidth - 80, 960);
         var targetLeft = (window.innerWidth - maxW) / 2;
 
-        // 鍒濆鐘舵€?= 鍗＄墖浣嶇疆鍜屽昂瀵?
+        // 初始状态 = 卡片位置和尺寸
         modalPanel.style.display = 'block';
         modalPanel.style.position = 'fixed';
         modalPanel.style.top = rect.top + 'px';
@@ -1661,16 +1661,16 @@
         modalContent.classList.remove('visible');
         modalContent.innerHTML = '';
 
-        // 闅愯棌鍘熷鍗＄墖
+        // 隐藏原始卡片
         sourceCard.classList.add('card-hidden');
 
         document.body.classList.add('modal-open');
 
-        // 鏄剧ず閬僵
+        // 显示遮罩
         requestAnimationFrame(function() {
           modalBackdrop.classList.add('open');
 
-          // 灞曞紑闈㈡澘 鈥?浣嶇疆銆佸昂瀵搞€侀€忔槑搴﹀拰閬僵鍚屾椂杩囨浮
+          // 展开面板 — 位置、尺寸、透明度和遮罩同时过渡
           requestAnimationFrame(function() {
             modalPanel.style.transition =
               'top 0.35s cubic-bezier(0.32, 0.72, 0, 1), ' +
@@ -1688,7 +1688,7 @@
             modalPanel.style.opacity = '1';
           });
 
-          // 鍔犺浇鍐呭
+          // 加载内容
           fetch(mdPath)
             .then(function(res) { return res.text(); })
             .then(function(text) {
@@ -1699,7 +1699,7 @@
               }, 350);
             })
             .catch(function() {
-              modalContent.innerHTML = '<p style="text-align:center;margin-top:100px">鍔犺浇澶辫触锛岃嫢鍒锋柊椤甸潰鍚庨棶棰樹緷鏃э紝璇疯仈绯绘垜銆<br><a href="mailto:helloyujiaxu@foxmail.com" style="color:inherit;text-decoration:none;">helloyujiaxu@foxmail.com</a></p>';
+              modalContent.innerHTML = '<p style="text-align:center;margin-top:100px">加载失败，若刷新页面后问题依旧，请联系我。<br><a href="mailto:helloyujiaxu@foxmail.com" style="color:inherit;text-decoration:none;">helloyujiaxu@foxmail.com</a></p>';
               setTimeout(function() {
                 modalContent.classList.add('visible');
                 modalPanel.style.overflow = '';
@@ -1736,7 +1736,7 @@
         setTimeout(function() {
           modalPanel.style.visibility = 'hidden';
           modalContent.innerHTML = '';
-          // 鎭㈠鍘熷鍗＄墖
+          // 恢复原始卡片
           if (sourceCard) sourceCard.classList.remove('card-hidden');
           sourceCard = null;
           document.body.classList.remove('modal-open');
@@ -1751,7 +1751,7 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      // 鍗＄墖鐐瑰嚮 鈫?Markdown 映射
+      // 卡片点击 → Markdown 映射
       var cardMap = [
         { selector: '.card-purple .card-inner', path: 'assets/docs/markdown/TalkLan.md' },
         { selector: '.card-teal .card-inner', path: 'assets/docs/markdown/ZeroCarbonPlayer.md' },
